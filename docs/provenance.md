@@ -87,9 +87,14 @@ records verified release asset identities. Its
 [qualification](task-89/step-1/README.md) proves cold mixed-graph Git acquisition
 without the temporary Task 87 remap, with unchanged selected package identities.
 
-Task 139 updates the [current producer pin](../toolchain/vibevm.json) to
+Task 139 updated the [producer pin at PR 140](https://github.com/jresearchsoftware/shared-governance/blob/b102245bcd99e8f20c8f3cce9487705c3fbe19cf/toolchain/vibevm.json) to
 `v1.0.12`. [Qualification](task-139/step-1/README.md) records its mutable release
 asset verification, mixed-graph resolution and paired Landscape update.
+
+Task 142 updates the [current producer pin](../toolchain/vibevm.json) to
+`v1.0.13`, source `d597cb3f0aa9288cce406801774699e9d267f786`.
+The [qualification](task-142/step-1/README.md) identifies the verified assets,
+retained graph and projection, consumer verifier correction and rollback results.
 
 Future publication repositories/tags, consumer adoption, registry credentials,
 private governance and broader extraction require their own later authority.

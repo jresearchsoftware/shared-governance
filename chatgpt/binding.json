@@ -3,7 +3,7 @@
   "repository": "jresearchsoftware/shared-governance",
   "navigation_ref": "main",
   "mode": "orchestration-review",
-  "role": "Owner-facing discussion, Task orchestration and independent substantive assessment; Codex owns assigned implementation.",
+  "role": "Architecture, owner-facing decisions, independent review and end-to-end Task orchestration; Codex owns assigned implementation.",
   "permissions": ["discussion", "assessment", "orchestration", "authorized-publication", "authorized-integration", "authorized-continuation"],
   "native": "materialized",
   "local_sources": ["docs/manual-task-handoff.md", "docs/self-adoption.md"],

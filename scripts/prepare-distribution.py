@@ -58,7 +58,7 @@ model). To begin a session, read these files in order:
 Boot is pure file-reading — there is nothing to execute.
 </vibevm>'''
 
-# The pinned VibeVM 1.0.12 mixed-root router. The member still uses BOOT_BLOCK.
+# VibeVM 1.0.12 and 1.0.13 emit the same mixed-root router. The member uses BOOT_BLOCK.
 ROOT_BOOT_SHA256 = "0f74c7f5f67ab294d4d039b5138383035248a1df9de0fb228de64b4e89483319"
 
 
@@ -68,12 +68,15 @@ def matches_project_router(blocks, name):
         return False
     router = blocks[0]
     for prefix in ("# Session boot — project ", "    vibe:lane-begin ", "    vibe:lane-end "):
-        router = router.replace(prefix + name, prefix + "shared-governance", 1)
+        project = prefix + name
+        if project not in router:
+            return False
+        router = router.replace(project, prefix + "shared-governance", 1)
     return hashlib.sha256(router.encode()).hexdigest() == ROOT_BOOT_SHA256
 
 
 def vibe_hash(files):
-    """Native tree recipe verified through VibeVM 1.0.12 for this bounded UTF-8 file set."""
+    """Native tree recipe verified through VibeVM 1.0.13 for this bounded UTF-8 file set."""
     digest = hashlib.sha256()
     for name in sorted(files, key=lambda name: Path(name).parts):
         digest.update(name.encode() + b"\0" + files[name] + b"\0")
@@ -472,7 +475,7 @@ def verify_consumer(revision, directory):
     if selected != [{"path": package_boot, "kind": "static"}]:
         raise ValueError("consumer boot index has no unique canonical package route")
     blocks = re.findall(r"<vibevm>.*?</vibevm>", agents.read_text(encoding="utf-8"), flags=re.S)
-    if meta.get("generated_by") == "vibe 1.0.12":
+    if meta.get("generated_by") in ("vibe 1.0.12", "vibe 1.0.13"):
         route_matches = matches_project_router(blocks, manifest.get("project", {}).get("name"))
     else:
         route_matches = blocks == [BOOT_BLOCK]

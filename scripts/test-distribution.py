@@ -766,6 +766,24 @@ class DistributionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     DISTRIBUTION.verify_consumer(self.revision, consumer)
 
+    def test_qualified_materializers_require_the_project_named_router(self):
+        consumer, _, receipt = self.consumer_fixture("project-router")
+        lock = consumer / "vibe.lock"
+        original_lock = lock.read_text()
+        agents = consumer / "AGENTS.md"
+        legacy_route = agents.read_text()
+        producer = (REPOSITORY / "AGENTS.md").read_text()
+        router = re.search(r"<vibevm>.*?</vibevm>", producer, flags=re.S).group()
+        for version in ("1.0.12", "1.0.13"):
+            with self.subTest(version=version):
+                lock.write_text(original_lock.replace("[meta]", f'[meta]\ngenerated_by = "vibe {version}"'))
+                agents.write_text(router.replace("shared-governance", "disposable-consumer") + "\n")
+                self.assertEqual(receipt, DISTRIBUTION.verify_consumer(self.revision, consumer))
+                for wrong_route in (router, legacy_route):
+                    agents.write_text(wrong_route)
+                    with self.assertRaisesRegex(ValueError, "consumer AGENTS"):
+                        DISTRIBUTION.verify_consumer(self.revision, consumer)
+
     def test_consumer_boot_route_cannot_be_missing_duplicated_redirected_or_disabled(self):
         for mutation in ("missing", "duplicate", "aliased-duplicate", "redirected", "dynamic",
                          "symlink", "agents", "block-append", "duplicate-block"):

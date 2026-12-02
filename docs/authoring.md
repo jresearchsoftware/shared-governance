@@ -399,8 +399,8 @@ transitive frozen closure, diamond conflict and intentional lock update.
 The toolchain probe covers the real producer mixed graph, immutable historical
 slots, native Relay Skill projection, pinned-byte refusal, late install failure
 and Git restoration. Cold acquisition records the actual Git clone and origin in
-an empty isolated home without a compatibility remap. See
-[Task 139](task-139/step-1/README.md).
+an empty isolated home without a compatibility remap. See the
+[1.0.13 qualification and rollback evidence](task-142/step-1/README.md).
 No real consumer is migrated. These are focused integration/incident probes,
 not mandatory per-release requalification of package-manager file transport.
 
