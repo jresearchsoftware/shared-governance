@@ -290,7 +290,12 @@ class ProjectionTests(unittest.TestCase):
         )
         self.assertEqual(artifacts["instructions.md"], (ROOT / "chatgpt/instructions.md").read_bytes())
         self.assertFalse((ROOT / "chatgpt/receipt.json").exists())
-        for text in ("accepted manual client binding", "BLOCKED", "Deliberative", "self-checks"):
+        for text in (
+            "end-to-end Task orchestration",
+            "accepted Codex Relay Skill and manual client binding/Task Handoff",
+            "Use applicable Skill operations at review and continuation",
+            "BLOCKED", "Deliberative", "self-checks",
+        ):
             self.assertIn(text, artifacts["instructions.md"].decode())
         self.assertLess(len(artifacts["instructions.md"].decode()), binding["character_budget"])
 

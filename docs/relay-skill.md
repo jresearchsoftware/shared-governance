@@ -134,11 +134,14 @@ vibe --offline --json skill install --skill codex-relay --agent codex --scope pr
 vibe --offline --json skill install --skill codex-relay --agent codex --scope project --yes
 ```
 
-VibeVM 1.0.12 verifies and migrates the committed portable Skill receipt to
+VibeVM 1.0.13 verifies and migrates the committed portable Skill receipt to
 workspace-local `.vibe/package-skills.toml` during projection. The local
 receipt embeds the absolute target path. Transfer the reviewed Skill bytes and
 retain the portable receipt in Git so a fresh checkout can repeat the migration.
-Keep the workspace receipt in ignored local state.
+Keep the workspace receipt in ignored local state. In the same checkout,
+1.0.13 can reuse the journal created by 1.0.12. If Git restores the portable
+seed alongside that journal, a dry run preserves it and apply consumes it
+while retaining the matching journal and projection.
 
 For initial transition, start fresh resolution in staging: preserve the old lock
 and slots outside that disposable checkout before install. The first install
@@ -164,13 +167,13 @@ isolated authoring directory with a `registry.toml` containing one `[[registry]]
 whose `name` is a local alias, `url` is `file:///absolute/staging/source/vibevm/vibepacks`
 and `auth` is `none`. Run the install command above without `--registry` and
 without `--offline` for public Git acquisition. This uses the native mixed
-resolver without changing user registry configuration. Ordinary 1.0.12 install
+resolver without changing user registry configuration. Ordinary 1.0.13 install
 holds locked versions. For a deliberate pin change, keep the original lock in
 Git and resolve fresh in staging, or explicitly update the selected package.
 Preserve historical slots pruned in staging when transferring selected output.
 
-[Task 139 qualification](task-139/step-1/README.md) records unmodified cold
-clones from the public GitHub origins with the pinned tool.
+[Task 142 qualification](task-142/step-1/README.md) records cold clones from
+the public GitHub origins, the portable seed migration and journal rollback.
 
 The offline qualifier checks both source forms: public packages retain their
 immutable revision, content hash and distribution receipt; producer Shared

@@ -1,6 +1,6 @@
 # Native producer self-adoption
 
-This producer consumes its own guidance through ordinary pinned VibeVM 1.0.12
+This producer consumes its own guidance through ordinary pinned VibeVM 1.0.13
 `flow:` resolution, a versioned in-tree registry and dynamic slot routing.
 The stable authoring root remains `packages/development-governance`; generated
 registry source, slots, lock, root/member indexes and agent routes are committed
@@ -75,8 +75,8 @@ resolution and retain historical slots pruned by the tool when transferring
 selected outputs back. Do not edit generated source identities or global settings.
 
 VibeVM keeps Git clone requests on their original host. Use the public origins
-directly in isolated staging. [Task 139](task-139/step-1/README.md) records the
-cold acquisition under 1.0.12.
+directly in isolated staging. [Task 142](task-142/step-1/README.md) records the
+cold acquisition under 1.0.13 and the upgrade from 1.0.12.
 
 Use the pinned executable, set the root's exact requirement to the authored
 version, and review/commit generated files in this same PR. Ordinary install
@@ -115,12 +115,22 @@ remain proposed guidance during these checks.
 
 ## Failure and recovery
 
-Native `source_url` is generated absolute location metadata, not acceptance or
-portable provenance. Genuine Windows-produced artifacts work on native Linux
-with unchanged retained files, missing-slot install, intentional version change,
-update, checkout and rollback. Timestamps/paths may churn; equivalent content
-identity does not require byte-identical regeneration. An old URL cannot replace
-the current canonical source/slot comparison.
+The in-tree registry's lock row records its absolute staging `source_url`.
+Use the independently accepted source commit for provenance and the canonical
+source-to-slot comparison for content identity. With the staging path available,
+ordinary install can reuse even the previous tool's lock unchanged.
+After the staging directory expires, an ordinary mixed-graph install can report
+the empty-tree hash for the locked registry source and refuse the install.
+Both 1.0.12 and 1.0.13 did so on the accepted producer lock. A clean checkout
+already contains the verified files for ordinary use. For boot repair from
+intact slots, use offline reinstall. For deliberate rematerialization, preserve
+the lock in Git and resolve fresh from this checkout's staged registry as above.
+Compare selected sources and content hashes before transferring generated files.
+
+[Earlier cross-platform qualification](task-24/step-3/README.md) covered
+Windows-produced artifacts on native Linux, including missing-slot install,
+intentional version change, update, checkout and rollback. Generated timestamps
+and registry locations can differ across hosts.
 
 Pinned VibeVM may retain old bytes after a same-version source edit when the old
 URL is unreachable. Such an edit is invalid frozen-package reuse and fails
@@ -128,11 +138,16 @@ canonical source/projection and release-transition checks. Deliberate package
 changes advance the exact version and are materialized together; native success
 alone is never evidence that changed source was adopted.
 
-For missing/corrupt committed outputs prefer ordinary Git restore from the
-frozen accepted commit. For deliberate native recovery use `vibe reinstall
---force --offline <workspace>` to re-materialize pinned content, then rerun the
-canonical comparison. Plain `vibe reinstall` rebuilds boot from retained slots.
-Both paths were tested. Reinstall has no `--registry` flag. In-tree local
+For missing or corrupt committed outputs prefer ordinary Git restore from the
+frozen accepted commit. For deliberate native recovery, `vibe reinstall
+--force <workspace>` refetches the pinned sources. Use `--offline` when each
+source is available for offline refetch. In mixed staging, both 1.0.12 and
+1.0.13 refused offline refetch of the Git Relay root even after cold install.
+With the staged registry and public Git sources available, 1.0.13 recovered
+the missing Relay slot and the canonical producer comparison passed. Plain
+`vibe reinstall --offline <workspace>` rebuilds boot from retained slots.
+After recovery, rerun the canonical producer comparison.
+Reinstall has no `--registry` flag. In-tree local
 resolution needs no global registry configuration change. With a complete lock
 and cached bytes, `vibe install --offline` recovered a missing file-Git slot in
 the disposable probe. A source-free reinstall can rebuild boot while reporting

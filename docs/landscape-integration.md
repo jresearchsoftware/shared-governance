@@ -4,7 +4,7 @@ The root workspace deliberately consumes the public frozen
 `org.jresearch.ai/landscape-model-guidance@1.1.0` and
 `org.jresearch.ai/landscape-subagents@1.1.0` flows. Root AGENTS supplies their
 project-local applicability and precedence. VibeVM's generated INDEX routes to
-both compact boots, which conditionally route to complete policy. Native 1.0.12
+both compact boots, which conditionally route to complete policy. Native 1.0.13
 emits static INDEX entries even for dynamic linkage; detail remains conditional.
 Ordinary accepted-checkout reading requires no install, network or runtime launch.
 
@@ -55,13 +55,14 @@ frozen releases or resolve a corrupt slot from a different guidance version.
 Future flow changes require deliberate consumer review, including scope and local
 exceptions; installed updates alone grant no new policy or execution authority.
 
-The existing ChatGPT projector validates all indexed native inputs. This
-integration leaves its complete generated Instructions bytes unchanged: existing
-Instructions already route to accepted AGENTS and native boot. No new raw
-replacement or manual application is caused by this change. This does not verify
-live Settings or discharge any earlier unresolved mismatch. If a future change
-affects the complete effective text, follow the existing full-replacement and
-live-readback procedure after acceptance/integration.
+The ChatGPT projector validates all indexed native inputs. The Landscape 1.1.0
+update in Task 139 preserved the complete Instructions because the existing
+text already routed to accepted AGENTS and native boot. Task 142 retained
+those routes and separately changed the effective text through #141. Source
+equality at Task 139 does not discharge an earlier live verification gap.
+Follow the existing full-replacement and live-readback procedure after
+acceptance and integration when the complete text changes.
 
-See [Task 139 qualification](task-139/step-1/README.md) for the current update and
+See [Task 142 qualification](task-142/step-1/README.md) for the toolchain update,
+[Task 139 qualification](task-139/step-1/README.md) for the 1.1.0 flows and
 [Task 96 qualification](task-96/step-5/README.md) for the original integration.
