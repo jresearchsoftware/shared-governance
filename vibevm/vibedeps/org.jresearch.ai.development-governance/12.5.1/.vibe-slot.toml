@@ -1,5 +1,5 @@
 schema = 1
-source_hash = "sha256:6764e8d32010f422309fdd31c534e97ef46a31f8d10f02dfd9eeac489e1614dc"
+source_hash = "sha256:342cc5758e4b7cf500d43fc0a004a4b87fae6882583c7fdd0936138e4c817d4d"
 spec_format = "mixed"
 
 [[file]]
@@ -20,11 +20,11 @@ sha256 = "d48fa76f00991f2e5f0f54e8b759f06d6cab07a50c9c9d17ab3d695f2241e4c3"
 
 [[file]]
 path = "tools/chatgpt/base.md"
-sha256 = "1a750359daa5762b013586986848668743af29fa28c0ae350cbb102a187e2fd6"
+sha256 = "80eac314a382437dd7f861bf18ea7640e16bdc59d384777022015cd51c4f83ee"
 
 [[file]]
 path = "tools/chatgpt/project.py"
-sha256 = "04a6e87db2124749c396c4ae7cff1905b00c10090586df87d197d21053f94607"
+sha256 = "f77ec2b3e5c4e01a42d2bce4a7a711c21416ae749669dc317f12422e31e8faeb"
 
 [[file]]
 path = "vibe.toml"

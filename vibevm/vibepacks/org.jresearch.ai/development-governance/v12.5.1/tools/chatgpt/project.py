@@ -16,9 +16,9 @@ PERMISSIONS = {"discussion", "assessment", "orchestration", "authorized-publicat
 
 OUTCOME_HANDOFF = """## Outcome handoff
 
-Apply only where accepted project guidance adopts the Task/Outcome workflow. Treat an in-scope bare Outcome link as a handoff unless framed for discussion. Reconcile exact result, current authority and existing effects. Route reviewable results to applicable independent assessment. For partial, BLOCKED or historical results, use actual evidence to identify authorized correction or the missing condition. Avoid duplicate publication and terminal replay.
+Apply only where accepted project guidance adopts the Task/Outcome workflow. Treat an in-scope bare Outcome link as a handoff unless explicitly framed for discussion. Reconcile exact result, current authority and existing effects. Route reviewable results to applicable independent assessment. For partial, BLOCKED or historical results, use actual evidence to identify authorized correction or the missing condition. Prevent duplicate publication and terminal replay.
 
-Continue already-authorized assessment, native acceptance, integration, closure or other continuation to completion or a concrete blocker without routine prompts or renewed permission. Honor Direct/Deliberative strategy, independent actor and exact-head boundaries, explicit holds, negative-publication and other local rules, required checks and native authority/capability. Pending required CI gates dependent acceptance/integration. Continue available independent work and recheck when useful. If the turn cannot finish, report the exact remaining condition and action. Avoid background promises and polling duties.
+Carry already-authorized assessment, native acceptance, integration, closure or other continuation through to completion or a concrete blocker. Skip routine prompts and reconfirmation. Honor Direct/Deliberative strategy, independent actor and exact-head boundaries, explicit holds, local rules for negative publication, native authority, required checks and native capability. Pending required CI gates dependent acceptance/integration. Continue available independent work and recheck when useful. If the turn cannot finish, report the exact remaining condition and action. Avoid background promises and polling duties.
 
 """
 
