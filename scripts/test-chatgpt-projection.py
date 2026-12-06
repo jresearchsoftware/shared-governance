@@ -303,9 +303,9 @@ class ProjectionTests(unittest.TestCase):
         rendered = (self.config / "instructions.md").read_bytes()
         text = rendered.decode()
         for boundary in (
-            "unless framed for discussion",
+            "unless explicitly framed for discussion",
             "applicable independent assessment",
-            "explicit holds, negative-publication and other local rules",
+            "explicit holds, local rules for negative publication",
             "Pending required CI gates dependent acceptance/integration.",
             "Continue available independent work and recheck when useful.",
         ):
