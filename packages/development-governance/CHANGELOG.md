@@ -1,5 +1,14 @@
 # Development Governance changelog
 
+## 12.5.1
+
+PATCH. The ChatGPT Instructions generator makes existing Task Outcome routing and
+authorized follow-through explicit for orchestration-review clients where the
+project adopts that workflow. Task Handoff and local bindings still own
+assessment, acceptance and continuation. Preview clients omit the handoff
+section. The correction adds no protocol, approval stage or operator step to
+the adopted workflow.
+
 ## 12.5.0
 
 MINOR. [TH-026](vibevm/vibespecs/protocols/task-handoff.md#TH-026) accepts

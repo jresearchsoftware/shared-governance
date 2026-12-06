@@ -18,6 +18,17 @@ assessments. Other consumers retain their own adoption and local policy.
 
 ## Contribution and integration
 
+[Task #148](https://github.com/jresearchsoftware/shared-governance/issues/148)
+prepares **12.5.1 PATCH** against accepted 12.5.0. It projects existing
+Task Handoff behavior into the common Instructions for adopting
+orchestration-review clients and removes duplicate producer wording. There is
+no change to protocol adoption, project authority or operator duties in the
+Task workflow. Apply the existing exact-version publication workflow after
+independently accepted integration. The full producer replacement is
+[Instructions](../chatgpt/instructions.md). Reconcile it under TH-029 before
+Task closure. Relay's own dependency, overlay and live settings remain
+consumer-owned.
+
 [Task #136](https://github.com/jresearchsoftware/shared-governance/issues/136)
 prepares **12.5.0 MINOR** against accepted 12.4.2 under PV-002–004.
 Both spellings of each closure mode are valid. The change preserves existing

@@ -280,6 +280,40 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(set(artifacts), {"instructions.md"})
         self.assertIn("adopts no topic", text)
 
+    def test_outcome_handoff_requires_adoption_even_in_orchestration_mode(self):
+        self.binding["mode"] = "orchestration-review"
+        self.binding["permissions"] += ["orchestration", "authorized-continuation"]
+        text = self.render()["instructions.md"].decode()
+        self.assertIn("Apply only where accepted project guidance adopts the Task/Outcome workflow.", text)
+        self.assertIn("Capabilities, only where separately authorized:", text)
+        self.assertIn("adopts no topic", text)
+        self.assertIn("Discuss planting with me.", text)
+
+    def test_review_handoff_routes_in_scope_outcome_and_preserves_local_holds(self):
+        self.write("AGENTS.md", "This project adopts Task Handoff and independent review.\n")
+        local_hold = "Hold integration until the owner lifts the hold. Discuss negative findings here first."
+        self.write("chatgpt/custom.md", local_hold + "\n")
+        self.commit()
+        self.assertNotIn("## Outcome handoff", self.render()["instructions.md"].decode())
+        self.binding["mode"] = "orchestration-review"
+        self.binding["permissions"] += ["orchestration", "authorized-continuation"]
+        self.save_binding()
+        update = self.cli("update")
+        self.assertEqual(update.returncode, 0, update.stderr)
+        rendered = (self.config / "instructions.md").read_bytes()
+        text = rendered.decode()
+        for boundary in (
+            "unless explicitly framed for discussion",
+            "applicable independent assessment",
+            "explicit holds, local rules for negative publication",
+            "Pending required CI gates dependent acceptance/integration.",
+            "Continue available independent work and recheck when useful.",
+        ):
+            self.assertIn(boundary, text)
+        self.assertIn(local_hold, text)
+        self.assertEqual(rendered, self.render()["instructions.md"])
+        self.assertEqual(self.cli().returncode, 0)
+
     def test_real_producer_output_and_accepted_workflow_routing(self):
         binding = json.loads((ROOT / "chatgpt/binding.json").read_text())
         # Output consistency proves no owner acceptance; that needs external evidence.
@@ -293,7 +327,6 @@ class ProjectionTests(unittest.TestCase):
         for text in (
             "end-to-end Task orchestration",
             "accepted Codex Relay Skill and manual client binding/Task Handoff",
-            "Use applicable Skill operations at review and continuation",
             "BLOCKED", "Deliberative", "self-checks",
         ):
             self.assertIn(text, artifacts["instructions.md"].decode())
