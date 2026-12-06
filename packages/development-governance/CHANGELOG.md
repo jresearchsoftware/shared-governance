@@ -1,5 +1,15 @@
 # Development Governance changelog
 
+## 12.5.2
+
+PATCH. The common ChatGPT Instructions distinguish the frozen governing
+revision, the canonical accepted branch tip for routine synchronization, and
+the exact identities needed for independent assessment or exact reproduction.
+They clarify reliance on existing process guarantees within their scope and
+preserve acceptance evidence, candidate separation and dependent holds. Existing
+Outcome follow-through and authorization rules apply. This clarification adds
+no workflow gate or operator step.
+
 ## 12.5.1
 
 PATCH. The ChatGPT Instructions generator makes existing Task Outcome routing and

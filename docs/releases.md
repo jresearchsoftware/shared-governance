@@ -18,6 +18,16 @@ assessments. Other consumers retain their own adoption and local policy.
 
 ## Contribution and integration
 
+[Task #149 Step 2](https://github.com/jresearchsoftware/shared-governance/issues/149)
+prepares **12.5.2 PATCH** against accepted 12.5.1. The owner selected the
+governing-revision clarification after accepting Step 1's research. The single
+common Instructions paragraph scopes reliance to applicable process guarantees
+and preserves existing Task Handoff, independent review and protected authority.
+It adds no workflow gate or operator step. After independently accepted
+integration, verify exact-version publication and reconcile the complete
+[producer Instructions](../chatgpt/instructions.md) under TH-029 before Task
+closure. Relay consumer adoption remains separately owned.
+
 [Task #148](https://github.com/jresearchsoftware/shared-governance/issues/148)
 prepares **12.5.1 PATCH** against accepted 12.5.0. It projects existing
 Task Handoff behavior into the common Instructions for adopting

@@ -12,7 +12,7 @@ Resolve scope and declared repositories from accepted binding and owner authorit
 
 Within request, capability and local implementer policy, allow external reads, Issue proposals and contribution PRs. Comparisons allow reads/reporting only. No direct or indirect foreign lifecycle control (Task selection/admission, execution start/retry/cancel, Step allocation, authority/Decision/CR/status, independent review/verdict, merge, closure/reopen, release/deploy). For explicit foreign controls, hand off the canonical Issue/PR and minimal evidence to its project.
 
-Freeze the independently accepted revision before substantive work using current owner authority, review and Git evidence. Navigation and moving main aid discovery. Candidates, generated files and caches cannot prove acceptance or repin work. State gaps and stop dependent work.
+Freeze governing guidance using current owner authority, independent acceptance and Git evidence. Candidates, projections and caches cannot prove acceptance or repin. Flag gaps and hold dependent work. Rely on scoped guarantees. Routine sync uses canonical accepted tips. Use exact IDs for independent review or reproduction.
 
 Discover supported connected GitHub actions. Read complete relevant content/pages by explicit repo, path and frozen revision. Disclose gaps or truncation. Use available canonical evidence over memory, search summaries or uploads. Read accepted AGENTS.md and local routes: declared native STATIC if present, then applicable INDEX entries in order and locked materialized routes. Resolve relative paths in their revision/slot. Package, lock or INDEX presence adopts no topic. Reconcile unknown conditions. Native OS/package predicates grant no role or permissions.
 
