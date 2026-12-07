@@ -152,12 +152,12 @@ def main():
         unavailable = fixture / "unavailable.git"
         remote.rename(unavailable)
         try:
-            run(first, "reinstall", "--offline")
+            run(first, "reinstall", "--offline", "--assume-yes")
             preparation.verify_consumer(args.source_ref, first)
             run(second, "install", "--offline", "--no-default-registry", "--assume-yes", settings=cold_settings)
             preparation.verify_consumer(args.source_ref, second)
             run(second, "clean", "--offline", "--assume-yes", settings=cold_settings)
-            failure = run(second, "reinstall", "--offline", success=False, settings=cold_settings)
+            failure = run(second, "reinstall", "--offline", "--assume-yes", success=False, settings=cold_settings)
             require("tree is incomplete" in failure.stderr and "slot missing" in failure.stderr,
                     "offline reinstall failure differs from the missing-slot limitation")
             run(second, "install", "--offline", "--no-default-registry", "--assume-yes", settings=cold_settings)
@@ -217,7 +217,7 @@ def main():
         shutil.rmtree(upgraded)
         remote.rename(unavailable)
         try:
-            run(first, "reinstall", "--offline")
+            run(first, "reinstall", "--offline", "--assume-yes")
             preparation.verify_consumer(args.source_ref, first)
         finally:
             unavailable.rename(remote)
