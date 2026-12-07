@@ -65,7 +65,7 @@ def check(export_ref=None):
                 payload[relative] = path.read_bytes()
     preparation.validate_payload(payload, (ROOT / "LICENSE").read_bytes())
     pin = json.loads((ROOT / "toolchain/vibevm.json").read_text(encoding="utf-8"))
-    require(pin["version"] == "1.0.13" and pin["source_revision"] == "d597cb3f0aa9288cce406801774699e9d267f786", "qualified VibeVM pin changed")
+    require(pin["version"] == "1.0.15" and pin["source_revision"] == "399df2babfabc586bfb1070aa972a7d6d78b81a6", "qualified VibeVM pin changed")
     spec = importlib.util.spec_from_file_location("projection", ROOT / "scripts/project-protocol.py")
     projection = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(projection)
