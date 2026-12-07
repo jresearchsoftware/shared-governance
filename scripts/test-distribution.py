@@ -774,7 +774,7 @@ class DistributionTests(unittest.TestCase):
         legacy_route = agents.read_text()
         producer = (REPOSITORY / "AGENTS.md").read_text()
         router = re.search(r"<vibevm>.*?</vibevm>", producer, flags=re.S).group()
-        for version in ("1.0.12", "1.0.13"):
+        for version in ("1.0.12", "1.0.13", "1.0.15"):
             with self.subTest(version=version):
                 lock.write_text(original_lock.replace("[meta]", f'[meta]\ngenerated_by = "vibe {version}"'))
                 agents.write_text(router.replace("shared-governance", "disposable-consumer") + "\n")

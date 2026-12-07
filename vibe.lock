@@ -1,6 +1,6 @@
 [meta]
-generated_by = "vibe 1.0.13"
-generated_at = "2026-12-06T10:41:58Z"
+generated_by = "vibe 1.0.15"
+generated_at = "2026-12-07T07:45:17Z"
 schema_version = 7
 root_dependencies = [
     "flow:org.jresearch.ai/codex-relay@=10.0.0",
@@ -15,7 +15,7 @@ name = "development-governance"
 group = "org.jresearch.ai"
 version = "12.5.2"
 registry = "producer-source"
-source_url = "file:///var/lib/codex-relay/app-server-work/checkouts/shared-governance/run-47639438596/.git/task-149/staging-final/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.2"
+source_url = "file:///home/hortonolite/shared-vibe-1.0.14.Des0NZ/check-1.0.15/project/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.2"
 content_hash = "sha256:46eb1e61ff271528cc730e4626c8848a4bad955268648eafff928371dd78d72c"
 files_written = []
 admitted_by = "root-edge"

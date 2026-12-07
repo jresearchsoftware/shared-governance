@@ -1,27 +1,27 @@
 {
-  "version": "1.0.13",
+  "version": "1.0.15",
   "source_repository": "https://github.com/vibevm/vibevm",
-  "source_revision": "d597cb3f0aa9288cce406801774699e9d267f786",
-  "release_id": 459851025,
+  "source_revision": "399df2babfabc586bfb1070aa972a7d6d78b81a6",
+  "release_id": 471678890,
   "release_immutable": false,
   "distribution_manifest": {
-    "asset_id": 797493871,
-    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.13/DISTRIBUTIONS.json",
-    "sha256": "301404dfe18232a8a9caae99b1cd5ad15c9a41b9e3f44a2581d4d7f3da821192"
+    "asset_id": 843491411,
+    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.15/DISTRIBUTIONS.json",
+    "sha256": "a13c30069579404719b0003cd49df1f31b9bbd3204093e4f0bdff6087577ecac"
   },
   "linux_x86_64_musl_binary": {
-    "asset_id": 797493966,
-    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.13/vibe-bootstrap-x86_64-unknown-linux-musl",
-    "sha256": "f5dc1be3e4c96b84c5283d72e6350e3c1643551841b0f6a723a56c66931616b8"
+    "asset_id": 843475145,
+    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.15/vibe-bootstrap-x86_64-unknown-linux-musl",
+    "sha256": "a58c03fc47609112544f214e77ef69a7af30d44ccf334c5b6146e2de85ce21a8"
   },
   "linux_x86_64_gnu_binary": {
-    "asset_id": 797493956,
-    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.13/vibe-bootstrap-x86_64-unknown-linux-gnu",
-    "sha256": "a293c6714b81663d3eade69f678a26c3cea71a258cca23c14daedc8eefc41d5a"
+    "asset_id": 843475671,
+    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.15/vibe-bootstrap-x86_64-unknown-linux-gnu",
+    "sha256": "9c796139d061dfe3d2178b8aed5f7526cf21f5d186cb5524db9d777453bf1e92"
   },
   "linux_x86_64_gnu": {
-    "asset_id": 797497524,
-    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.13/vibevm-1.0.13-x86_64-unknown-linux-gnu.zip",
-    "sha256": "b2de7637ee9aea0020a18125c4c3211516871ee1235377eedaf2a1c0b9fbdcc9"
+    "asset_id": 843475260,
+    "url": "https://github.com/vibevm/vibevm/releases/download/v1.0.15/vibevm-1.0.15-x86_64-unknown-linux-gnu.zip",
+    "sha256": "82f0f00aac1a72ee34669350ee01ab61428a9a8f5e95e4df183457bf502ab165"
   }
 }
