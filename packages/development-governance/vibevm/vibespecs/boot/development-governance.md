@@ -30,7 +30,9 @@ For governed task execution, handoff or continuation, read
 explicitly adopted it through human-owned AGENTS or equivalent guidance.
 Installing/updating this package does not activate the topic or replace local
 Task authority, authorization, review or execution mechanisms. Adopted bindings
-implement its shared Step semantics and selected acceptance strategy. Unrelated tasks
+implement its shared Step semantics and selected acceptance strategy. When
+choosing a terminal execution status, use the
+[executor result guidance](../protocols/task-handoff.md#TH-018). Unrelated tasks
 skip it; client adapters and product-version compatibility remain project-owned.
 
 Where a producer consumes guidance or Skills it authors, read

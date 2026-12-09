@@ -1,5 +1,14 @@
 # Development Governance changelog
 
+## 12.5.3
+
+PATCH. The native Task Handoff route points executors to
+[TH-018](vibevm/vibespecs/protocols/task-handoff.md#TH-018) when choosing a
+terminal execution status. Result reporting applies the existing TH-013
+distinction between a completed negative, inconclusive or no-change result
+and a concrete obstruction to required current work. Existing status,
+evidence, review and continuation obligations apply without a new operator step.
+
 ## 12.5.2
 
 PATCH. The common ChatGPT Instructions distinguish the frozen governing
