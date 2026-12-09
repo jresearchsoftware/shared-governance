@@ -1,5 +1,16 @@
 # Development Governance changelog
 
+## 12.5.4
+
+PATCH. [TH-013 and TH-018](vibevm/vibespecs/protocols/task-handoff.md#TH-013)
+clarify Developer best-effort handoff, including partial results and unmet
+targets, and reserve execution BLOCKED for concrete impediments to known
+necessary actions. [TH-028](vibevm/vibespecs/protocols/task-handoff.md#TH-028)
+applies the existing verified Ready handoff to the actual reviewable result.
+Independent assessment still applies the binding requirements and required
+checks. The correction uses the existing handoff and adds no status or operator
+step. Consumers own adoption and any gaps in their native status mappings.
+
 ## 12.5.3
 
 PATCH. The native Task Handoff route points executors to

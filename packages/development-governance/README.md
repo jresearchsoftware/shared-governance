@@ -101,8 +101,9 @@ activate the topic or override local canonical rules. CD/TH/RA retain their owne
 
 For adopted Task Handoff, [TH-028](vibevm/vibespecs/protocols/task-handoff.md#TH-028)
 adds executor-owned Draft/Ready handoff for applicable implementation PRs: Draft
-before newly admitted work; verified successful Outcome before verified Ready
-for independent review. Automation ownership and supported local capabilities
+before newly admitted work; verified Outcome for the actual result before
+verified Ready for independent review, including for a reviewable partial
+result. Automation ownership and supported local capabilities
 remain with each project. Ready grants no approval, merge or completion authority.
 This mandatory lifecycle change requires deliberate consumer migration; updating
 the dependency alone activates no new topic or tooling.
