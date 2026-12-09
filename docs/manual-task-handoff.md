@@ -78,13 +78,12 @@ new permissions or changed completion criteria still require a substantive
 Decision. Retain terminal identities; this is no automatic resume instruction.
 See the [portable continuation examples](../packages/development-governance/vibevm/vibespecs/guides/onboarding-examples.md#10-continuation-preserves-the-task-objective).
 
-The candidate clarifies that a bounded investigation completed with a supported
-negative finding can hand off with limitations while Task work remains. An actual
-obstruction identifies the required action affected and next boundary; a completed
-PR may follow the normal Ready route even when the Task stays open. Independent
-review assesses the bounded result separately from closure. Native status mapping
-and protected Writer/Reviewer operations remain product-owned; candidate guidance
-does not rewrite earlier Outcomes or qualify Relay automation.
+Apply TH-013 and TH-018 to the Developer's actual result. After reasonable effort,
+hand off a partial, negative, inconclusive or no-change result with the evidence,
+unmet requirements and unperformed checks. For an execution obstruction, identify
+the known necessary action it prevents and the next boundary. Independent review
+assesses the actual result under the binding requirements. Native status mapping
+and protected Writer/Reviewer operations remain product-owned.
 
 Use the supported client title tool, then read back the persisted
 `Task N — Step S — <purpose>` title. If unavailable, disclose that limit and retain
@@ -145,23 +144,24 @@ implementation PR use `gh pr create --draft` (or the connected tool's Draft
 option), then read back its identity/state. Review/discussion or a no-PR result
 does not need a PR state mutation.
 
-Complete and ordinarily push the candidate, verify the remote exact head,
+Ordinarily push the reviewable actual candidate, including a partial candidate
+when safely publishable. Verify the remote exact head,
 publish **one** canonical Outcome as below and read the saved comment back,
 checking target, author/attribution, complete body and exact result. Only after
-successful durable Outcome readback, mark each successfully completed result PR
-Ready, then verify its same number/head and `isDraft=false`:
+durable Outcome readback, mark each PR with a verified handoff Ready, then verify
+its same number/head and `isDraft=false`:
 
 ```sh
 gh pr ready N --repo jresearchsoftware/shared-governance
 gh pr view N --repo jresearchsoftware/shared-governance --json number,state,isDraft,headRefName,headRefOid,url
 ```
 
-This is executor handoff before independent review. APPROVE, CI, conflicts,
-mergeability and merge/closure authority remain separate. Report red checks or
-conflicts honestly; they alone do not force a successfully handed-off PR Draft.
-For an Issue-level Outcome, evaluate each result PR separately. A completed PR
-can become Ready while a blocked sibling stays Draft; there is no blanket toggle.
-An entirely blocked/failed/incomplete/uncertain result stays Draft.
+This is executor handoff before independent review. A verified partial PR can
+become Ready with unmet requirements or expected rejection. Report red checks
+or conflicts honestly. For an Issue-level Outcome, evaluate each PR's own
+handoff. Keep affected PRs Draft while the handoff is active, obstructed, failed
+or unverified. Required checks, APPROVE and merge/closure authority retain their
+own criteria.
 
 On timeout or ambiguous response, first read the same PR/head/native state.
 If already in the intended state, retain that observed result without repeating

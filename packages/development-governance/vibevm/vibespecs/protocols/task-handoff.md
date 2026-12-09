@@ -256,22 +256,21 @@ unsafe access or repeated futile attempts. Preserve useful results and disclose
 unreconciled work. A preferred new workflow or material obligation needs the owning
 project's decision before implementation.
 
-Terminal `BLOCKED` describes an established obstruction to completing the current
-execution: identify the condition, its effect on an actual required action or
-deliverable, and a meaningful next action or authority boundary. An explicitly
-established execution boundary under the project's supported status contract may
-also require that disposition. Denied access to known existing essential evidence,
-missing execution authority, a safety/trust barrier, unreconciled external mutation
-or an explicitly required operation that cannot be performed can justify it. An
-ordinary defect, incorrect input or revisable assumption alone does not establish
-inability to continue. Exhausted evidence, a defensible not-found finding or
-unmet whole-Task completion alone is not an obstruction. When all currently
-authorized investigative/deliverable work is fulfilled, use the existing successful
-reporting path with warnings/limitations as applicable, honestly stating unknowns
-and unfinished Task obligations; do not relabel an unperformed mandatory action or
-unpreserved required deliverable as successful research. If a product mapping cannot
-represent this distinction, report the specific gap for separately authorized
-product-owner follow-up; shared guidance does not change that runtime.
+For a Developer (manual or automatic executor), terminal `BLOCKED` means a
+concrete impediment prevents a known necessary action the Developer could
+otherwise perform. Examples include denied access to known essential evidence,
+unavailable test infrastructure, missing authority, a safety or trust boundary,
+or an unreconciled external mutation. Identify the impediment, the required
+action it prevents and the next available action or authority boundary.
+
+Continue while meaningful authorized progress is possible. Consult available
+assistance when it can help. After reasonable effort, return the actual result
+under [TH-018](#TH-018), including any safely publishable reviewable partial
+candidate. A missed acceptance target, a disproved approach, or failure to find
+a viable solution does not itself prevent a known action. Neither exhaustive
+proof that alternatives are impossible nor mandatory consultation is required.
+Independent assessment judges the adequacy of the actual result. The Owner
+retains disposition authority over the Task and its requirements.
 
 ## Canonical Outcome publication target
 
@@ -328,15 +327,13 @@ stronger Writer/Reviewer/admission/merge guarantees remain intact.
 **TH-028 — Verified executor handoff and PR Draft/Ready lifecycle.**
 
 For applicable GitHub PR-backed implementation or remediation, Draft means
-active, incomplete, blocked or unconfirmed execution handoff. Ready for review
-means that the executor successfully completed, durably published and verified
-the handoff of that identifiable result for independent review. It does not mean
-reviewer APPROVE, passing CI, mergeability, integration readiness, merge authority,
-Task completion or package adoption. A completed bounded result can be Ready
-while whole-Task work remains; uncertainty disclosed as a finding does not alone
-make its handoff incomplete. A base conflict or red CI alone does not
-require drafting a successfully handed-off result; required checks, review and
-merge remain separate gates.
+the affected execution handoff is active, obstructed, failed or unverified.
+Ready for review means that the executor durably published and verified the
+handoff of the identifiable actual result for independent review. A reviewable
+best-effort candidate can be Ready with unmet requirements, inconclusive findings
+or expected rejection. A base conflict or red CI alone does not require drafting
+a verified handoff. Required checks, independent approval, integration authority,
+Task completion and adoption retain their own criteria.
 
 Preserve the owning project's qualified automation when it owns this transition;
 do not create competing executor mutations. Otherwise the authorized executor,
@@ -355,19 +352,19 @@ on the same PR re-enters Draft, preserving its branch/PR identity, prior reviews
 and historical acceptance. Review/discussion alone and no-PR analytical work
 create neither a PR nor a Draft transition.
 
-For a successful handoff, reconcile and push the authorized exact candidate,
+To hand off the result, reconcile and push the authorized exact candidate,
 publish the one canonical attributable Outcome under [TH-014](#TH-014) through
-[TH-018](#TH-018), and verify durable publication. **Then** mark only successfully
-completed result PRs Ready for review and read back the same PR number, exact
-head and native state. This executor handoff precedes independent review; it
-does not wait for APPROVE. With an Issue-level or multi-PR Outcome, judge each
-PR's own completion/readiness; a completed sibling cannot make a blocked PR Ready.
+[TH-018](#TH-018), and verify durable publication. **Then** mark each PR whose
+handoff meets these conditions Ready for review and read back the same PR number,
+exact head and native state. This executor handoff precedes independent review.
+With an Issue-level or multi-PR Outcome, apply the conditions to each PR's own
+handoff; a verified sibling handoff cannot make an obstructed PR Ready.
 An equivalent verified atomic/coordinated completion sequence is allowed if it
 preserves these invariants.
 
-Keep blocked, failed, incomplete or uncertain affected PRs Draft. If successful
-Outcome publication is durable but the Ready mutation or readback fails, retain
-that Outcome and the same Step/result identity. Report the exact observed state,
+Keep affected PRs Draft while their handoff is active, obstructed, failed or
+unverified. If Outcome publication is durable but the Ready mutation or readback
+fails, retain that Outcome and the same Step/result identity. Report the exact observed state,
 permission/capability or readback gap and needed authorized action; reconcile and
 retry only the single idempotent lifecycle transition through the local authorized
 mechanism. Never duplicate the Outcome, redo execution solely for this mutation,
@@ -389,16 +386,14 @@ change the acceptance authority and strategies below.
 <a id="TH-018"></a>
 **TH-018 — Executor evidence and warning disclosure.**
 
-When choosing the terminal execution status, apply [TH-013](#TH-013) to the
-required work of the current execution. When that work is complete, report
-supported negative, inconclusive or no-change findings through the existing
-successful reporting path, with limitations as applicable. Report the finding
-and remaining Task obligations separately. Use terminal `BLOCKED` for an
-established obstruction to a required current action or deliverable, or when
-the project's supported status contract explicitly calls for it at an
-established execution boundary.
-Continue meaningful authorized work where possible and report any required
-action that remains unperformed or deliverable that remains incomplete.
+Apply [TH-013](#TH-013) when choosing the terminal execution status. Use the
+existing result-delivery path for the actual best-effort result, including
+partial, negative, inconclusive and no-change results. Report unmet requirements,
+unperformed required actions and any concrete execution impediment. Delivery
+asserts only what was handed off. If the supported status contract cannot
+truthfully express the result, report the specific mapping gap for separately
+authorized product-owner follow-up through an available authorized channel.
+Preserve native statuses, protected actions and historic Outcomes.
 
 Publish an attributable result through the project's authorized path, verify the
 published target, and bind claims and evidence to the identifiable artifact or
