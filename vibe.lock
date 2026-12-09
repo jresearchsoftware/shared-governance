@@ -1,10 +1,10 @@
 [meta]
 generated_by = "vibe 1.0.15"
-generated_at = "2026-12-07T07:45:17Z"
+generated_at = "2026-12-09T08:28:02Z"
 schema_version = 7
 root_dependencies = [
     "flow:org.jresearch.ai/codex-relay@=10.0.0",
-    "flow:org.jresearch.ai/development-governance@=12.5.2",
+    "flow:org.jresearch.ai/development-governance@=12.5.3",
     "flow:org.jresearch.ai/landscape-model-guidance@=1.1.0",
     "flow:org.jresearch.ai/landscape-subagents@=1.1.0",
 ]
@@ -13,10 +13,10 @@ root_dependencies = [
 kind = "flow"
 name = "development-governance"
 group = "org.jresearch.ai"
-version = "12.5.2"
+version = "12.5.3"
 registry = "producer-source"
-source_url = "file:///home/hortonolite/shared-vibe-1.0.14.Des0NZ/check-1.0.15/project/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.2"
-content_hash = "sha256:46eb1e61ff271528cc730e4626c8848a4bad955268648eafff928371dd78d72c"
+source_url = "file:///var/lib/codex-relay/app-server-work/checkouts/shared-governance/run-48260511722/.vibe/task-155/checkout/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.3"
+content_hash = "sha256:16f51174dbdd321037f42cc542edbf127abc7192afb7b0e52612269670a7c1b8"
 files_written = []
 admitted_by = "root-edge"
 source_kind = "registry"
@@ -31,7 +31,7 @@ source_ref = "5cc8d97d6c88eb77c15d640c1e022974036d5037"
 resolved_commit = "5cc8d97d6c88eb77c15d640c1e022974036d5037"
 content_hash = "sha256:feb84ec2551c558e15230f20e5ed471335139c0201a854b4a5d16f6fc6346bdf"
 files_written = []
-dependencies = ["org.jresearch.ai/development-governance@=12.5.2"]
+dependencies = ["org.jresearch.ai/development-governance@=12.5.3"]
 admitted_by = "root-edge"
 source_kind = "git"
 

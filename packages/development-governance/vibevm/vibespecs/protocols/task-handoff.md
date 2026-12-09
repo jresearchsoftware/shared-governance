@@ -389,12 +389,22 @@ change the acceptance authority and strategies below.
 <a id="TH-018"></a>
 **TH-018 — Executor evidence and warning disclosure.**
 
+When choosing the terminal execution status, apply [TH-013](#TH-013) to the
+required work of the current execution. When that work is complete, report
+supported negative, inconclusive or no-change findings through the existing
+successful reporting path, with limitations as applicable. Report the finding
+and remaining Task obligations separately. Use terminal `BLOCKED` for an
+established obstruction to a required current action or deliverable, or when
+the project's supported status contract explicitly calls for it at an
+established execution boundary.
+Continue meaningful authorized work where possible and report any required
+action that remains unperformed or deliverable that remains incomplete.
+
 Publish an attributable result through the project's authorized path, verify the
 published target, and bind claims and evidence to the identifiable artifact or
 immutable result under review. Report accomplished and blocked work, applicable
 checks, remaining work, observations versus unverified claims, and material
-limitations. Distinguish executed work, substantive findings, unfinished Task
-obligations and any actual obstruction under [TH-013](#TH-013). For known material warnings, state source, impact, disposition,
+limitations. For known material warnings, state source, impact, disposition,
 next action and missing evidence; inaccessible evidence is a gap, not proof of
 warning absence. A no-change, analytical or non-repository result needs no empty
 commit, fabricated SHA or artificial PR. Use the existing Task/result records.
