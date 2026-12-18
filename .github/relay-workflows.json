@@ -1,7 +1,7 @@
 {
   "consumerRepository": "jresearchsoftware/shared-governance",
   "files": {
-    ".github/workflows/codex-relay-routing.yml": "b9f3ef8d7d0b9fc8bb5a77033b1dc5b071be629561e0a1b77f638108c562a2ac",
+    ".github/workflows/codex-relay-routing.yml": "05fa6f820ce7f937582e38b47188b38f5c7ef36086f04afa06de4d08f6e53cd4",
     ".github/workflows/manual-writer-publication-recovery.yml": "91e496fe513a1062321071fa2327c9894570fa697f473e5942acb9de2c4a2981"
   },
   "schemaVersion": 2,
