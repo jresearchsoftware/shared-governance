@@ -60,15 +60,29 @@ the goal, requirements, boundaries, completion conditions and attributable
 owner choices. Preserve rationale and prior decisions. Check dependencies,
 workspace, review and publication feasibility before relying on them.
 
-For authorized work start or resume one Task Coordinator (`coordinator`) per
-assignment. Use an authorized Codex App worktree when supported, verify its
-actual destination and receipt, or use a permitted isolated local checkout.
-Launch the Coordinator as a separate root conversation in that worktree
-with an explicit Coordinator assignment. A nested Coordinator is suitable
-only if it can dispatch both participants. In the Windows CLI 0.180.0
-fixture the first child lacked the spawn tool. Use a separate root in
-that case. Never change personal limits or duplicate an active assignment
-to force delegation.
+For authorized tracked work start or resume one Task Coordinator
+(`coordinator`) per assignment. Prefer the approved Standard Debian App
+Server project for this repository. Verify the actual host, repository
+and accepted root. Use a privileged target only for separately authorized
+work requiring it. Preserve explicitly selected local or manual execution.
+
+Within client permissions, PM uses the Codex App project list and existing
+threads to find the original assignment. For a new assignment use the
+supported create-thread operation with the verified project,
+`environment.type = worktree` and an explicit Coordinator assignment.
+Verify the destination, checkout and receipt. Preserve the private thread
+and turn reference. Use wait/read on that conversation and the authorized
+send operation for follow-up. Resume the same thread after a pause.
+For local work use an authorized isolated checkout with a separate root
+conversation. A checkout alone cannot receive assignments.
+
+A nested Coordinator is suitable only if it can dispatch both participants.
+The Windows CLI 0.180.0 fixture lacked the spawn tool at child depth one.
+If no authorized separate root or capable nested route is available, PM
+reports the missing operation or permission, keeps responsibility for
+resumption and continues only permitted direct work. Never change personal
+limits or duplicate an active assignment to force delegation.
+
 Give the Coordinator the Issue, accepted SHA, target, allowed effects, holds
 and required evidence. Leave Developer and Reviewer dispatch to Coordinator.
 Do not start a parallel assignment if the original may still be active.
@@ -97,6 +111,11 @@ and ask for evidence and outstanding findings. Wait for the return or use
 supported wake delivery. Route a correction to the original `developer`,
 then send the revised SHA and check evidence back to that Reviewer.
 A Ready flag, requested review, or silent thread is insufficient.
+If a separate review conversation is needed, Coordinator uses the same
+authorized create, verify, wait and resume procedure with a fresh Reviewer
+assignment and read-only source scope. If the operation is unavailable,
+Coordinator keeps review pending and escalates the specific capability to
+PM. Do not silently leave reviewer selection or follow-up to the owner.
 
 ## Developer
 
@@ -133,9 +152,9 @@ defects, inherited problems, proof gaps and optional improvements.
 Return your judgment directly to Coordinator. Honor the explicit acceptance strategy.
 Use Direct for routine implementation of agreed policy unless specified
 otherwise. For policy or architecture choices use Deliberative by default.
-For Deliberative work give a substantive non-approving assessment, discuss
-it with the owner and await the recorded disposition before
-final acceptance. A pending decision is no defect. Acceptance of a report
+For Deliberative work return a substantive non-approving assessment through
+Coordinator to PM for owner discussion. Await the recorded disposition
+through that same chain before final acceptance. A pending decision is no defect. Acceptance of a report
 does not adopt its recommendations.
 
 ## Review loop
@@ -158,8 +177,7 @@ does not adopt its recommendations.
    Issue. Record evaluator, revision, findings, verification gaps and judgment
    there under the applicable publication rules. Preserve earlier versions
    and assessments. Return corrections to the author and independently
-   reassess the identified replacement and
-   affected evidence. No artificial commit is needed. For several PRs,
+   reassess the identified replacement and affected evidence. No artificial commit is needed. For several PRs,
    track each head, checks and acceptance separately on the Issue and verify
    the combined goal before completion.
 
@@ -182,6 +200,14 @@ Request, REQUEST_CHANGES or CHANGES REQUIRED, show the owner all findings,
 discuss them and wait for explicit authorization to publish. Keep the
 classification intact. This restriction excludes ordinary executor results,
 neutral decisions and authorized positive Direct approval.
+
+For example, Reviewer returns all findings on head A privately to Coordinator.
+Coordinator relays the complete assessment and revision to PM. PM presents
+them in the owner conversation and records the actual decision. If the owner
+withholds publication, PM relays the hold through Coordinator to that Reviewer.
+Keep the findings private and continue authorized internal corrections.
+Send explicit permission back through the same chain, check its scope before
+posting, and never apply permission for A to a different assessment on B.
 
 Record evaluator and publisher, verify repository, actor,
 review ID, state, commit and current head. An attributable COMMENTED assessment
