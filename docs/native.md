@@ -42,8 +42,13 @@ automation do not trigger their use. Do not start a parallel Relay run.
    A helper on the implementation cannot accept it. Record attribution,
    findings, verification gaps and judgment on the PR or Issue. Preserve
    required native identities and checks. A separate chat alone proves neither.
-   Send concrete corrections to the Developer on the same PR, return it to
-   Draft during rework and reassess the changed head and affected paths.
+   For a PR, send concrete corrections to the Developer on the same PR,
+   return it to Draft during rework and reassess the changed head and affected
+   paths. For a report without a PR, record findings on the same Issue and
+   return them to the author. Post or link the revised report there, identify
+   the revision it replaces and preserve the original assessment. Have an
+   independent evaluator reassess the revised result and affected evidence
+   before acceptance. No PR is needed for a report-only correction.
 5. Honor the selected acceptance strategy. Routine implementation of agreed
    policy can receive direct independent acceptance. For policy or architecture
    choices, discuss the assessment with the owner and record the disposition
