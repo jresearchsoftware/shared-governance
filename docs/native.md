@@ -110,9 +110,11 @@ For existing PR work verify the branch and exact head, ensure Draft before
 editing and read it back. Inspect introduced paths, modes and content.
 Commit and push normally without force when authorized. Create or reuse
 the same Draft PR. Include `Execution workflow: Native`, the Issue link,
-assignment attribution, head, behavior, checks, limitations and handoff status in the PR. Verify
+assignment attribution, head, behavior, checks, limitations and handoff
+status in the PR. Verify
 repository, author, base, branch, head and body before marking the completed
-candidate Ready. Keep incomplete or uncertain work Draft. Read back Ready and the same head. Return the result to
+candidate Ready. Keep incomplete or uncertain work Draft. Read back Ready
+and the same head. Return the result to
 Coordinator and own CI through completion, including annotations and relevant
 skips. Reuse valid exact-result checks. Correct in-scope failures even if
 review has already started.
@@ -155,8 +157,8 @@ does not adopt its recommendations.
 4. For reports without a PR, record or link the identified result on the
    Issue. Record evaluator, revision, findings, verification gaps and judgment
    there under the applicable publication rules. Preserve earlier versions
-   and assessments. Return corrections to
-   the author and independently reassess the identified replacement and
+   and assessments. Return corrections to the author and independently
+   reassess the identified replacement and
    affected evidence. No artificial commit is needed. For several PRs,
    track each head, checks and acceptance separately on the Issue and verify
    the combined goal before completion.
@@ -174,9 +176,14 @@ an identity or infer access from role files.
 
 Reviewer refreshes authority and head before posting an English review bound
 to the full `commit_id`. Use APPROVE or REQUEST_CHANGES only for the actual
-judgment with applicable authority. Preserve local negative-publication
-restrictions, including owner preview, discussion and explicit permission
-where required. Record evaluator and publisher, verify repository, actor,
+judgment with applicable authority. Preserve the [local publication boundary](../chatgpt/custom.md)
+in the Native conversation. Before publishing a negative review, Change
+Request, REQUEST_CHANGES or CHANGES REQUIRED, show the owner all findings,
+discuss them and wait for explicit authorization to publish. Keep the
+classification intact. This restriction excludes ordinary executor results,
+neutral decisions and authorized positive Direct approval.
+
+Record evaluator and publisher, verify repository, actor,
 review ID, state, commit and current head. An attributable COMMENTED assessment
 via the author account cannot supply native approval. If stronger identity
 or permission is required and missing, keep that action pending. Return
@@ -214,8 +221,9 @@ changes to requirements through PM.
 
 ## Clarification and recovery
 
-PM forwards owner clarifications to the original Coordinator. Coordinator
-acknowledges and routes them to the affected participant, verifies their
+Accept clarifications through PM or directly in the active Coordinator
+conversation. PM forwards them to the original Coordinator. Coordinator
+acknowledges the sender, routes the update to the participant, verifies their
 interpretation and adjusted action, and updates Reviewer. Reconcile late or
 duplicate input against current criteria before handoff or integration.
 Delivery alone does not prove execution.
