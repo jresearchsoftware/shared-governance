@@ -3,231 +3,198 @@
 <a id="TH-001"></a>
 **TH-001 — Explicit lifecycle adoption.**
 
-Apply this protocol to governed task execution, result handoff and continuation
-only when the owning project has explicitly adopted it. Installation, a package
-update or reading this file does not activate it or replace local authority.
-Use the project's declared binding for its tracker, execution authorization,
-retry/recovery mechanisms, conversation reuse, publication, review sufficiency
-and protected actions. Those mechanisms implement the shared Step semantics
-below; they do not silently redefine them.
-This protocol works manually; it grants no execution, review, merge, release,
-installation, consumer-adoption or closure permission.
-Before routing a result or controlling continuation, resolve its ownership against
-the acting project's accepted binding under [RA-007](requirement-authority.md#RA-007).
-For a bare Outcome/PR link in ChatGPT, use RA-007's initial link routing before
-substantive inspection. Foreign result links do not trigger review, CR or
-continuation. Hand explicit foreign lifecycle requests to the receiving project.
-Local results retain the existing handoff and authorized execution routes.
+First check the owning project's explicit adoption and the assignment it covers.
+An Issue, installation, update or reading this file grants no authority and
+activates nothing. For work outside that binding, including standalone or
+manual work, follow the project's own authorization, evidence and review rules
+without adding Steps or Outcomes.
 
-An Issue alone does not adopt this workflow. Standalone/manual work outside an
-adopted Task Handoff binding needs no synthetic Step numbering or Outcome protocol;
-use its actual project authority, result evidence and review requirements.
+For governed work, including manual execution, follow the same obligations
+through the project's supported mechanisms:
+
+- Resolve the [charter and Decisions](#TH-002) and identify the
+  [authorized execution](#TH-006), including recovery of prior work.
+- [Execute within scope](#TH-012). Hand off [one durable Outcome](#TH-014)
+  with [evidence and limits](#TH-018). Apply [artifact readiness](#TH-028).
+- Obtain [independent assessment](#TH-019) of the exact result under the
+  [selected strategy](#TH-022). [Continue](#TH-026) only as authorized.
+
+The project binds its tracker, execution authorization, conversation reuse,
+recovery, publication, review sufficiency and protected actions. Preserve shared
+Step semantics and stronger local guarantees. This protocol grants no execution,
+review, merge, release, installation, adoption or closure permission.
+
+**Project routing.** Resolve ownership before routing results or controlling
+continuation. Apply [RA-007](requirement-authority.md#RA-007), including initial
+routing of bare ChatGPT Outcome/PR links before substantive inspection. A foreign
+link triggers no review, CR or continuation. Hand foreign lifecycle requests to
+the receiving project and keep local work on its authorized route.
 
 ## Stable charter and chronological authority
 
 <a id="TH-002"></a>
 **TH-002 — Canonical charter and pre-execution refinement.**
 
-Apply [RA-006](requirement-authority.md#RA-006) when authoring the Task and its
-acceptance/completion criteria; agent-written gates cannot authorize themselves.
+Keep one canonical Task reference with the goal, scope, completion conditions,
+boundaries and authorized decisions. Use the Issue and explicitly linked records
+on GitHub or an equally unambiguous project binding elsewhere. Apply
+[RA-006](requirement-authority.md#RA-006) to the Task and acceptance criteria.
+Agent-written gates cannot authorize themselves.
 
-Keep one current canonical Task reference: its goal, scope, completion conditions,
-boundaries and authorized decisions. For governed GitHub-repository work, use
-the Issue and its explicitly linked canonical records as the durable primary
-reference. Another tracker needs an equally unambiguous project-owned binding.
-Before first authorized execution, a placeholder or idea body may evolve into
-an actionable charter. Proportionately choose body consolidation or a separate
-Decision: consolidate when that improves clarity without hiding substantive
-public discussion, contribution attribution or decision provenance. Preserve
-or link meaningful earlier discussion as appropriate. Preliminary thoughts and
-editorial refinements do not each need a formal Decision.
+Before first execution, refine a placeholder into an actionable charter.
+Consolidate the body where helpful or record a separate Decision. Preserve or
+link substantive public discussion, attribution and decision provenance.
+Preliminary ideas and editorial refinements need no individual Decisions.
 
-An ordinary, sufficiently specified open Task whose work is agreed may wait in
-a queue and then be deliberately handed to an executor under [TH-006](#TH-006).
-Ready is not running; running is not a separate approval gate. Absence of a Step
-or execution evidence does not by itself prohibit starting the Task or make it
-"NOT ADMITTED". A real manual assignment, authorized launch event, active Step
-where used, or verifiable execution artifacts can establish that work started.
-Creating or opening an Issue alone neither dispatches work nor authorizes an
-agent to start autonomously.
+An agreed, sufficiently specified Task may wait until [dispatch](#TH-006).
+Opening an Issue starts nothing and gives agents no autonomous launch authority.
+Manual assignment, authorized launch, an active Step or verifiable artifacts
+can establish a start. Missing execution evidence alone creates no prohibition.
 
-Reserve an explicit Draft / On Hold / needs owner decision distinction for
-unagreed ideas, incomplete requirements, unresolved material choices, genuinely
-blocked dependencies or expressly restricted actions. Preserve those holds;
-reconcile existing explicit restrictions under current canonical owner authority
-before affected work. This guidance is no retrospective waiver. These Task
-distinctions are separate from the result PR Draft/Ready lifecycle in
-[TH-028](#TH-028); no new state machine, label scheme or admission record is required.
+Reserve Draft, On Hold or needs owner decision for unagreed work, incomplete
+requirements, material choices, blocked dependencies or explicit restrictions.
+Reconcile all applicable holds under current owner authority before affected
+work. Keep Task readiness separate from [PR readiness](#TH-028). Neither a
+new label scheme nor a separate admission record is required.
 
 <a id="TH-003"></a>
 **TH-003 — Historical charter and authorized amendments.**
 
-From first authorized execution onward, keep the body as the stable historical
-charter. Append substantive changes to scope, requirements, permissions, policy,
-protected boundaries, completion/closure conditions or materially new work as
-explicit owner-authorized Task Decision comments in chronological order. Another
-tracker needs equivalently durable, clearly linked decision records. Do not prepend later directions or
-rewrite the charter after Outcomes. Only narrowly non-semantic editorial body
-corrections are permitted; they must not obscure changed authority.
-Routine dispatch within existing authority follows [TH-006](#TH-006); it does
-not need a second Decision merely to certify the start.
+At first authorized execution, freeze the body as the historical charter.
+Allow only narrow editorial corrections that leave meaning and authority clear.
+Append substantive changes in chronological order as explicit owner-authorized
+Task Decision comments or equally durable linked records on another tracker.
+This covers scope, requirements, permissions, policy, protected boundaries,
+completion or closure conditions and materially new work. Never prepend later
+directions or rewrite the charter after Outcomes.
 
 <a id="TH-004"></a>
 **TH-004 — Effective chronological authority.**
 
-Completion or reopening preserves the original charter and historical execution
-and acceptance. Append substantive reasons, authority changes and materially new
-work as subsequent Decisions; reopening resets neither Step numbering nor
-accepted history and does not itself dispatch execution.
-Resolve effective current authority from the original charter plus applicable
-authorized Decisions, including explicit supersession or revocation. Neither
-the latest body alone nor every conversational comment defines that authority.
-Outcomes and reviews are evidence and assessment, not automatic scope permission;
-historical discussion, copied prompt snapshots and upstream analysis do not
-themselves authorize a fresh execution.
+Read the original charter together with applicable authorized Decisions,
+including explicit supersession and revocation. Ordinary comments, Outcomes,
+reviews, past discussion, copied prompts and upstream analysis carry no fresh
+execution or scope authority on their own.
+
+Completion and reopening preserve the charter, execution and acceptance history
+and Step numbering. Append substantive reasons, authority changes and new work
+as Decisions. Reopening alone dispatches nothing.
 
 <a id="TH-005"></a>
 **TH-005 — Readable owner Decisions.**
 
-A Decision identifies what was decided, the relevant prior result/discussion
-and resulting scope, authorization or Step direction concisely and readably.
-Distinguish Task authority changes from PR-specific findings/remediation. Carry
-substantive authorized amendments into effective authority before affected work.
-No blanket JSON/typed publication or mechanical comment is required for routine
-already-authorized actions.
+State the choice, relevant prior result or discussion and resulting scope,
+authority or Step direction concisely. Distinguish Task amendments from PR
+findings and remediation. Apply authorized amendments before affected work.
+Routine authorized actions need no mechanical comment or universal typed format.
 
 ## Step as an authorized execution cycle
 
 <a id="TH-006"></a>
 **TH-006 — Authorized execution cycle.**
 
-Identify the Task, current work unit/Step and meaningful purpose explicitly.
-A Step is one authorized architect/owner-to-executor work iteration:
-hand off a bounded Task objective, investigate/implement, test and correct as
-needed, then return a terminal execution result for assessment (an Outcome,
-BLOCKED or another explicitly recognized terminal handoff). Execution status,
-the substantive finding, acceptance of the bounded deliverable and completion
-of the whole Task are separate judgments. A completed investigation may report
-negative or inconclusive findings and remaining Task work without claiming a fix.
+Identify the Task, Step and meaningful purpose. One Step runs from authorized
+architect or owner handoff of a bounded objective to the executor's terminal
+result for assessment (Outcome, BLOCKED or another recognized terminal handoff).
+Distinguish execution status, substantive finding, acceptance of that deliverable
+and whole-Task completion. A completed investigation can be inconclusive or
+negative and leave work outstanding.
 
-For ordinary agreed work, an owner instruction such as "start Task N" or an
-intentional handoff of its actionable Issue to a manual executor is sufficient
-launch authorization within current project permissions and protected boundaries.
-Do not require that dispatch plus a separate admission transition, Owner Decision
-comment, typed record or operator action merely to certify the same start.
-An adopted Step convention may assign its identity as part of dispatch; it need
-not be allocated in advance. Apply [PC-010](proportional-controls.md#PC-010) and
-[RA-006](requirement-authority.md#RA-006) to redundant start requirements.
+**Ordinary dispatch.** For agreed actionable work within project permissions,
+“start Task N” from the owner or deliberate assignment of its Issue to a manual
+executor suffices. Assign identity at dispatch if needed. Require no advance
+allocation, extra admission transition, Decision, typed record or operator action
+merely to certify that start. Apply [PC-010](proportional-controls.md#PC-010)
+and [RA-006](requirement-authority.md#RA-006).
 
-Keep substantive Decisions under [TH-003](#TH-003) and the project's actual
-authorization mechanism. Authenticated admission/start events, protected Step
-and profile snapshots, Writer/Reviewer separation, anti-duplicate execution and
-native trust boundaries remain product-owned. A manual assignment cannot bypass
-them for a product-bound attempt. Neither Issue openness nor routine dispatch
-grants deployment, credentials, production, release, approval, merge, publication
-or other protected effects beyond existing authority.
+**Product admission.** Preserve authenticated starts, Step and profile snapshots,
+Writer/Reviewer separation, duplicate prevention and native trust boundaries.
+Manual handoff cannot bypass them for a bound attempt. Dispatch grants no extra
+rights over credentials, production, deployment, release, approval, merge,
+publication or other protected effects.
 
 <a id="TH-007"></a>
 **TH-007 — Next Step after terminal result.**
 
-The next newly authorized execution handoff after that terminal result allocates
-the next Step, even for the same goal, findings, branch or PR. Internal
-implementation/testing/corrections and ordinary clarifications during the active
-execution retain its Step. Carry an admitted develop/test/fix cycle to a useful
-result; do not invent separate coding, testing or research Steps as ceremony.
-A new post-result handoff within existing authority needs no redundant admission
-Decision. Materially new scope, permissions, policy or unresolved owner choices
-still need the applicable substantive Decision before affected execution.
+Investigate, implement, test, clarify and correct within the active Step to
+a useful result. After a terminal result, including BLOCKED, the next newly
+authorized execution gets the next Step even on the same goal, findings,
+branch or PR. Apply [TH-003](#TH-003) to substantive changes and resolve
+material owner choices before affected work. Routine dispatch still follows
+[TH-006](#TH-006).
 
 <a id="TH-008"></a>
 **TH-008 — Recovery identity and Step boundaries.**
 
-Retry, recovery or republication of the same execution/result without a fresh
-execution cycle preserves identity. A genuinely new execution after BLOCKED
-gets a new Step. Reconcile uncertain prior activity before deciding which case
-applies. Review, discussion or a Decision alone allocates no Step; a Decision
-may authorize the next execution, whose handoff starts that Step.
-Step is not a PR, commit, conversation, transport attempt, test pass or formal
-lifecycle phase. There is no fixed Step count or productivity measure, and a
-terminal Step does not establish Task completion. Projects own authorization
-and identity mechanisms, not an incompatible silent interpretation of this rule.
-Do not reclassify immutable Outcomes or reopen or replay their admitted executions
-when clarifying these semantics.
+Reconcile uncertain activity first. Retry, recovery or republication of the
+same execution or result without new execution keeps its identity. Preserve immutable
+Outcomes and never reopen, replay or reclassify their admitted executions.
+Discussion, review and Decisions allocate no Step. A Decision can authorize
+a later handoff.
+
+Commits, PRs, conversations, transport attempts, test passes and lifecycle
+phases do not define Steps. There is no prescribed count or productivity metric.
 
 <a id="TH-009"></a>
 **TH-009 — Task navigation and title limits.**
 
-Use `Task N — Step S — <purpose>` for task-execution thread navigation in adopting
-projects, with a concise purpose and the canonical Task link nearby to distinguish
-projects with the same number. Number mappings for other trackers and any local
-extensions belong to their declared binding. Rename when the client supports it;
-verify the persisted title before claiming it changed. If rename or verification
-is unavailable, disclose that limit and use a supported navigation aid. Title
-limitations alone need not block useful authorized work. The title is navigation,
-not authority, and specifies no labels, remediation identifiers or typed records.
+For execution threads use `Task N — Step S — <purpose>` with a concise purpose
+and the canonical link nearby. Projects bind other tracker number mappings and
+extensions. Rename when supported and verify the persisted title before claiming
+success. If either operation is unavailable, disclose the limit and use a
+supported navigation aid. Title limits alone need not stop authorized work.
+Titles confer no authority and prescribe no labels, remediation IDs or records.
 
 ## Startable handoff and bounded execution
 
 <a id="TH-010"></a>
 **TH-010 — Minimal startable handoff.**
 
-The default execution prompt is a short navigation and start instruction:
-Task, Step, short purpose, repository/canonical Task link, and a direction to
-read the full Task chronology and linked authority, applicable accepted governance,
-execute the admitted Step and publish its result for independent assessment.
-Do not restate accessible goals, requirements, investigation steps, test matrices,
-boundaries or publication contracts, even when duplication seems helpful.
-Read the complete relevant discussion, Decisions, Outcomes/reviews and linked
-records, not just the body. After an Outcome use a new small authorized handoff
-for the next Step under [TH-006](#TH-006)–[TH-008](#TH-008).
+**Default prompt.** Give the Task, Step, short purpose, repository and canonical
+link. Direct the executor to read the full relevant chronology, linked authority
+and applicable accepted governance, execute the admitted Step and publish its
+result for independent assessment. Omit accessible goals, requirements,
+investigation steps, test matrices, boundaries and publication contracts.
+After an Outcome use a fresh small authorized handoff for the next Step under
+[TH-006](#TH-006)–[TH-008](#TH-008).
 
-When preparing or interpreting continuation, reconstruct and preserve the effective
-Task goal, completion criteria and remaining work from the original charter and
-applicable owner Decisions. A blocker, failed check, review finding or partial
-Outcome refines the next necessary actions; it does not itself replace or narrow
-the Task objective. A short purpose naming the latest obstacle is navigation,
-not a replacement charter.
-A deliberately bounded diagnostic, research or repair Step is legitimate when
-justified by current owner scope, accepted process or a genuine execution/authority
-boundary; retaining the Task objective neither overrides that boundary nor
-authorizes replay of a terminal execution. Apply [RA-006](requirement-authority.md#RA-006)
-to unsupported restrictions and [TH-013](#TH-013) to continued execution.
+**Continuation.** Read the discussion, Decisions, Outcomes, reviews and linked
+records as well as the body. When preparing or interpreting the handoff, recover
+the goal, completion criteria and remaining work from the charter and applicable
+owner Decisions. A blocker, failing check, finding, partial result or short purpose
+may identify the next action without narrowing the goal. Respect deliberately
+bounded diagnostic, research or repair Steps justified by owner scope, accepted
+process or a real execution or authority boundary. Preserve terminal identity.
+Apply [RA-006](requirement-authority.md#RA-006) to unsupported restrictions and
+[TH-013](#TH-013) to further work.
 
-For an owner problem report, establish material facts and recommend a concrete
-disposition and next action; perform useful actions already authorized. Identify
-any actual owner choice or permission needed and recommend a path. A report alone
-does not authorize arbitrary implementation, publication or deployment; respect
-explicit discussion-only or collection-only scope.
+**Owner reports and compound instructions.** Establish material facts, recommend
+a disposition and next action, identify any owner choice or permission needed
+and take useful authorized actions. A problem report alone grants no arbitrary
+implementation, publication or deployment rights. Respect discussion-only and
+collection-only scope. “Publish the discussed CR and continue” includes supported
+in-scope continuation. “Publish only” grants no execution authority.
 
-Interpret a compound owner instruction as a whole: an instruction to publish an
-already-discussed CR and continue includes continuation within existing scope and
-the supported route. A publish-only instruction does not authorize execution.
-After publication and applicable checks, verify the requested next boundary using
-the product's native evidence: distinguish submission from actual admission/start,
-a complete ready manual handoff, and terminal failure. A green routing workflow or
-a launch label alone need not prove start. Reconcile uncertain effects before
-another mutation; correct clear in-scope caller input or orchestration mistakes
-under the existing instruction, using a new admission only if the native route
-requires it. Preserve history and avoid duplicate launches, replay of terminal
-work or fabricated Steps. Report a real capability or authority boundary with
-the stopped action, evidence and next necessary disposition. Retain applicable
-negative-finding preview/publication authority, cross-project, deployment,
-independent acceptance and changed-scope boundaries.
-
-Add a Decision only for substantive changes that require one under current
-authority, not merely to repeat an explicit routine start instruction.
+**Verify dispatch.** After publication and applicable checks, use native evidence
+to distinguish submission, actual admission or start, a complete ready manual
+handoff and terminal failure. A label or green routing run alone may be
+insufficient. Reconcile uncertain effects before another mutation. Correct clear
+in-scope input or orchestration errors under the existing instruction, using
+fresh admission only when required. Preserve history and avoid duplicate launches,
+terminal replay and fabricated Steps. Report the stopped action, evidence and
+next disposition at a capability or authority boundary. Preserve negative-finding
+preview and publication rules, project scope, deployment, independent acceptance
+and changed-scope limits.
 
 <a id="TH-011"></a>
 **TH-011 — Routing facts and delegation boundary.**
 
-Add only irreducible handoff-specific routing/environment facts unavailable from
-canonical authority, such as a starting worktree or material access limitation.
-There is no universal model/effort field or extra ceremony. If a project needs
-a bounded execution snapshot, identify its origin/freshness; it is subordinate
-to canonical authority and does not replace this minimal default.
-Requested model/client settings
-are not proof of actual execution; disclose relevant unavailable capabilities or
-evidence. Delegation does not expand authority.
+Add only indispensable routing or environment facts unavailable from canonical
+authority, such as a worktree or access limit. Identify the origin and freshness
+of any required bounded snapshot. It remains subordinate to canonical authority
+and preserves the minimal default. No universal model or effort field applies.
+Requested settings prove no actual execution. Disclose relevant capability and
+evidence gaps. Delegation expands no authority.
 
 <a id="TH-012"></a>
 **TH-012 — Refresh and reconcile before mutation.**
@@ -277,105 +244,87 @@ retains disposition authority over the Task and its requirements.
 <a id="TH-014"></a>
 **TH-014 — Outcome target follows complete actual result.**
 
-Select one canonical terminal Outcome target from the complete actual result of
-that Step. Launch route, where execution was authorized, manual versus automated
-execution and the number of PRs associated with the Task overall do not select
-the target. Use the project's authorized publication mechanism and preserve its
-required attribution, identity and trust boundaries.
+Choose one target for the entire actual Step result. Ignore the launch or
+admission route, manual versus automated execution and unrelated Task PRs.
+Use authorized publication with the project's attribution, identity and trust
+guarantees.
 
-For a GitHub binding:
+**GitHub routing**
 
-| Complete Step result | One canonical Outcome target |
+| Step delivered | Publish on |
 | --- | --- |
-| Exclusively one clearly identified result PR | A top-level conversation comment on that PR, including when Issue admission led to creating it or the Task has other unrelated PRs. Ordinary checks, committed evidence and documentation supporting that PR do not create a separate Task-level result. |
-| No PR, two or more known result PRs, or one PR plus a substantive independent Task-level result | The canonical Task Issue. For known multiple result PRs, identify each relevant PR, its exact result SHA/revision and pertinent status/limits. |
+| Exactly one identified PR, including its supporting checks, committed evidence and documentation | That PR, as a top-level conversation comment, even if created after Issue admission |
+| No PR, multiple known result PRs, or a PR plus an independent substantive Task result | The canonical Task Issue. For multiple PRs give each PR, exact SHA or revision, status and limits. |
 
 <a id="TH-015"></a>
 **TH-015 — Unambiguous result binding.**
 
-Another tracker needs equivalent, unambiguous Task/result surfaces in its local
-binding. A known multi-PR result is a Task-level target, not an ambiguous binding.
-If the intended result-to-PR mapping or required identity is missing, conflicting
-or genuinely ambiguous, stop publication and reconcile it. Inability to resolve
-a PR target is not permission to fall back to the Issue. A known no-PR result
-needs no artificial PR, empty commit or fabricated SHA.
+Use equivalent unambiguous Task and result surfaces on other trackers.
+Distinguish a known Task-level result from missing, conflicting or ambiguous
+identity or PR mapping. In the latter case stop and reconcile before publication.
+Never use the Issue as a fallback for an unresolved PR. A known no-PR result
+needs no synthetic PR, commit or SHA.
 
 <a id="TH-016"></a>
 **TH-016 — One attributable Outcome and replay.**
 
-Publish exactly one attributable Outcome for the whole terminal result. Do not
-duplicate, split, retrospectively relocate or republish the same Outcome across
-Task and PR surfaces. On recovery/replay of the same execution/result, reconcile
-prior publication first: retain an existing canonical Outcome; if none was
-published, publish once at the resolved authorized target. An uncertain mutation
-does not justify another copy or a different target.
+Publish exactly one attributable Outcome. Never split, move or duplicate it.
+On recovery or replay, reconcile prior publication first. Retain the existing
+Outcome. Only confirmed absence permits publishing once at the resolved target.
+An uncertain response permits neither another copy nor a target change.
 
 <a id="TH-017"></a>
 **TH-017 — Discoverability and per-result acceptance.**
 
-Keep the Task-to-result/PR relationship discoverable through ordinary canonical
-links and existing project navigation. No duplicate status comment, mandatory
-synchronizer, multi-PR orchestrator, native structured record or Relay Writer
-identity is required by this shared method. A Task-level Outcome does not accept
-or integrate several PRs by implication: each PR still requires its independent
-exact-head review and applicable acceptance/integration authority. Consumer-owned
-stronger Writer/Reviewer/admission/merge guarantees remain intact.
+Link the Task and results through existing canonical navigation. Even with one
+Issue Outcome, each PR needs independent exact-head review and its own applicable
+acceptance and integration authority. Preserve stronger Writer, Reviewer,
+admission and merge guarantees. No duplicate comment, synchronizer, multi-PR
+orchestrator, native structured record or Relay Writer identity is required here.
 
 ## Executor-to-review artifact readiness
 
 <a id="TH-028"></a>
 **TH-028 — Verified executor handoff and PR Draft/Ready lifecycle.**
 
-For applicable GitHub PR-backed implementation or remediation, Draft means
-the affected execution handoff is active, obstructed, failed or unverified.
-Ready for review means that the executor durably published and verified the
-handoff of the identifiable actual result for independent review. A reviewable
-best-effort candidate can be Ready with unmet requirements, inconclusive findings
-or expected rejection. A base conflict or red CI alone does not require drafting
-a verified handoff. Required checks, independent approval, integration authority,
-Task completion and adoption retain their own criteria.
+**Handoff.** The executor durably publishes and verifies the identifiable actual
+result for independent review. A reviewable best effort may be Ready despite
+unmet requirements, inconclusive findings or expected rejection. Red CI or a
+base conflict alone does not undo a verified handoff. Required checks, approval,
+integration, Task completion and adoption retain separate criteria.
 
-Preserve the owning project's qualified automation when it owns this transition;
-do not create competing executor mutations. Otherwise the authorized executor,
-including a manual executor, performs the state changes where available and
-permitted by the local client/product binding. Do not silently pass that duty to
-the owner or another client when the executor has the authorized capability.
-This rule prescribes behavior, not a GitHub API, CLI, bot, privileged identity,
-new credential or universal automation system. Preserve stronger product
-security, branch-protection, admission/recovery and approval guarantees.
+**Who acts.** Use qualified project automation where it owns a transition,
+without competing mutations. Otherwise the authorized executor, including a
+manual executor, performs available permitted transitions. Never silently pass
+that duty to the owner or another client. Preserve product security, branch
+protection, admission, recovery and approval guarantees.
 
-At the beginning of newly admitted implementation/remediation on an existing
-open result PR, ensure Draft and verify the same PR and current head **before
-substantive modification**. If already Draft, verify without a redundant mutation.
-Create new implementation PRs as Draft where the project supports it. A new Step
-on the same PR re-enters Draft, preserving its branch/PR identity, prior reviews
-and historical acceptance. Review/discussion alone and no-PR analytical work
-create neither a PR nor a Draft transition.
+**GitHub implementation and remediation**
 
-To hand off the result, reconcile and push the authorized exact candidate,
-publish the one canonical attributable Outcome under [TH-014](#TH-014) through
-[TH-018](#TH-018), and verify durable publication. **Then** mark each PR whose
-handoff meets these conditions Ready for review and read back the same PR number,
-exact head and native state. This executor handoff precedes independent review.
-With an Issue-level or multi-PR Outcome, apply the conditions to each PR's own
-handoff; a verified sibling handoff cannot make an obstructed PR Ready.
-An equivalent verified atomic/coordinated completion sequence is allowed if it
-preserves these invariants.
+1. On admission, verify the existing open PR, current head and Draft state
+   **before substantive modification**. Convert Ready to Draft and verify.
+   Verify an existing Draft without another mutation. Re-enter Draft on a new
+   Step, retaining branch, PR, prior reviews and acceptance history. Create new
+   implementation PRs as Draft where supported. Review or discussion alone and
+   no-PR analysis require neither a PR nor a transition.
+2. Reconcile and push the authorized exact candidate. Publish and verify the
+   single [Outcome](#TH-014) with [evidence](#TH-018). Keep each affected PR
+   Draft while its handoff is active, obstructed, failed or unverified.
+3. **Then** mark each verified PR Ready for review and read back its number,
+   exact head and native state before independent review. Evaluate each handoff
+   separately even with one Issue Outcome. Equivalent verified atomic or
+   coordinated completion is allowed if it preserves these guarantees.
 
-Keep affected PRs Draft while their handoff is active, obstructed, failed or
-unverified. If Outcome publication is durable but the Ready mutation or readback
-fails, retain that Outcome and the same Step/result identity. Report the exact observed state,
-permission/capability or readback gap and needed authorized action; reconcile and
-retry only the single idempotent lifecycle transition through the local authorized
-mechanism. Never duplicate the Outcome, redo execution solely for this mutation,
-claim Ready without readback or invent capability. Missing state permission is
-an explicit handoff/readiness limitation for owner disposition, not by itself a
-defect in successfully published code.
+**State recovery.** If Ready or its readback fails after durable publication,
+keep the Outcome and Step/result identity. Report observed state, missing
+capability, permission or evidence and the authorized action needed. Reconcile
+before retrying only the idempotent transition through the authorized mechanism.
+Never redo execution, duplicate publication or claim Ready without readback.
+Missing permission needs owner disposition and alone implies no code defect.
 
-For non-GitHub workflows, apply equivalent *supported* local artifact states.
-This rule requires no new Draft/Ready UI, CLI/account/permission setup or synthetic
-PR where those states or a PR are absent. Shared publication changes no consumer
-automation: consumers separately review and adopt the changed topic/version.
+Elsewhere use equivalent supported artifact states. No new UI, API, CLI,
+account, credential, privilege, automation or synthetic PR is required.
+Consumers own changes to their automation and adoption.
 
 ## Exact result and independent assessment
 
@@ -535,113 +484,90 @@ installation or changed automation.
 <a id="TH-026"></a>
 **TH-026 — Authorized continuation and completion.**
 
-Acceptance, integration, publication/installation, further execution and Task
-closure are distinct. Continue only when current authority permits the next
-action and applicable checks, acceptance and protected boundaries are satisfied.
-Already authorized actions need no ceremonial reconfirmation; new scope needs
-its owner. Verify the requested continuation under [TH-010](#TH-010), rather than
-treating an intermediate publication or command submission as its completion. A completed or accepted Step does not prove the whole Task complete;
-a cleared blocker does not establish Task completion, and accepted source does
-not prove deployment or release. Apply [RA-006](requirement-authority.md#RA-006) before admitting continuation;
-reconcile apparent self-expansion through existing Decisions. Reassess concrete
-completion conditions, remaining work and holds at meaningful transitions. Keep
-successful completion pending while required work remains, and keep its
-disposition current.
+**Continue authorized work.** At meaningful transitions reassess completion
+conditions, remaining work and holds. Keep outstanding work visible and
+completion pending. Clearing a blocker or accepting a Step alone cannot finish
+a Task. Apply [RA-006](requirement-authority.md#RA-006) to apparent expansion
+before continuing. Reconcile changes through existing owner Decisions.
 
-For a binding using `Issue closure policy`, keep that single field and select
-one value. The spellings in each row are equally valid and have identical
-meaning under this contract:
+Check current authority, applicable checks, acceptance and protected boundaries
+for each action. Carry out authorized actions without ceremonial reconfirmation
+and [verify the requested effect](#TH-010). Submission or interim publication
+alone cannot establish it. Distinguish acceptance, integration, publication,
+installation, further execution and closure.
 
-| New spelling | Existing spelling | Successful Task completion |
+**Completion evidence**
+
+- For a producer Task including package publication, choose condition-based
+  closure. Verify successful publication of the exact accepted revision and
+  version. Source acceptance, merge and failed, pending or unknown publication
+  leave that proof outstanding.
+- For required owner Apply, verify a successful run, intended revision and
+  target and material warning disposition. Failed or unknown runs do not
+  suffice. For applicable live Instructions see [TH-029](#TH-029).
+- Count downstream adoption only when included. Unrelated PRs and optional
+  later use or observation create no hold.
+
+**Closure bindings.** Where `Issue closure policy` applies, use one field and
+one value. Each pair has identical meaning. Add no second field or closure type.
+
+| New spelling | Existing spelling | When to close successfully |
 | --- | --- | --- |
-| `close-on-final-result` | `close-authorized` | Close when the accepted final result completes the whole Task. |
-| `close-on-condition` | `keep-open` | Close by owner-facing continuation after verification of the Task's stated condition and required acceptance. |
+| `close-on-final-result` | `close-authorized` | The accepted final result completes the whole Task. |
+| `close-on-condition` | `keep-open` | Owner-facing continuation verifies the stated condition and required acceptance. |
 
-Projects may prefer the new spellings when their accepted shared version,
-effective authoring guidance and applicable client/Skill and runtime support
-them together. Continue authoring with the existing spellings in combinations
-that currently require them. A runtime upgrade or Apply makes its supported
-inputs available there but leaves a consumer's pins, Skill and effective
-Instructions to that consumer's own adoption. Any retirement from this shared
-contract requires a separate accepted change informed by actual consumer use.
-Add no second machine-readable closure field or closure type. Non-GitHub/no-PR
-work uses its supported project binding.
+Projects may prefer new names only where accepted shared guidance, authoring
+Instructions, client/Skill and runtime jointly support them. Keep existing names where
+required. An upgrade or Apply leaves pins, Skill and effective Instructions
+with the consumer. Retirement needs a separate accepted change informed by
+actual use. Outside GitHub or without a PR, use the authorized project binding
+without fabricating a PR.
 
-`close-on-final-result` (equivalently `close-authorized`) closes on successful
-merge of the designated completing PR. On GitHub, use `Closes #N` or its
-supported native closing link so GitHub closes the Issue when that PR merges
-to the default branch. Closing an unmerged or abandoned PR leaves the Issue open.
-Designate a closing PR only
-when the actual work has reached the accepted completion boundary and that merge
-will complete the Task. Required independent exact-head acceptance, checks and
-protected merge authority still apply. With multiple PRs, only the PR that
-genuinely completes all Task work may carry the closing link; intermediate PRs
-use non-closing references. Where there is no result PR, use the existing
-owner-authorized completion path without fabricating a PR.
+**GitHub final result.** Only designate a PR when the work has reached the
+accepted completion boundary and its merge will finish all Task work. Use
+`Closes #N` or the supported native closing link on that PR alone. Intermediate
+PRs use non-closing references. Preserve independent exact-head acceptance,
+required checks and protected merge authority. GitHub closes on default-branch
+merge. Closing an unmerged or abandoned PR leaves the Issue open.
 
-`close-on-condition` (equivalently `keep-open`) keeps merge non-closing.
-Use `Related to #N` or another non-closing PR reference. Close through trusted
-continuation when the explicitly stated condition is verified. State the actual
-remaining obligation and sufficient evidence in ordinary human-readable text
-adjacent to the one closure field, in the charter
-or applicable trusted Decision. Once that preauthorized condition is satisfied,
-required acceptance/integration is complete and no actual Task work or protected
-hold remains, the owner-facing continuation closes the Issue through the
-supported trusted mechanism. Record the verification in the existing Task
-chronology without another owner-choice prompt, policy-change Decision or change
-to the closure-policy value merely to carry out that permission. A genuine
-later change to scope, conditions or authority still uses the existing trusted
-owner Decision process. Executors, CRs and reviewers cannot silently waive it.
-Report missing capability or authority without bypassing protected boundaries.
+**Condition-based completion.** Use `Related to #N` or another non-closing
+reference. State the obligation and sufficient evidence in ordinary prose next
+to the field in the charter or trusted Decision. Once verified, with required
+acceptance and integration complete and no work or protected hold left,
+owner-facing continuation records proof in the Task chronology and closes
+through the trusted mechanism. No new prompt, Decision or field change is
+needed to exercise this permission. Changes to scope, conditions or authority
+require a trusted owner Decision. Executors, CRs and reviewers cannot waive
+it. Report missing capability or authority without bypassing protections.
 
-Choose the condition-based mode with the publication condition for a producer
-Task whose deliverable includes publishing the accepted package. Source
-acceptance and PR merge do not prove successful publication of the exact
-accepted revision/version. Failed, delayed or unknown publication leaves
-that obligation outstanding.
-Likewise, an owner-run Apply condition requires the actual successful run,
-intended revision/target and material warning disposition. A failed or unknown
-Apply does not satisfy it. Later consumer adoption is separate unless actually
-included in the Task. Unrelated repository PRs and optional future usage or
-observation do not invent completion holds.
+**Other dispositions.** The owner may use supported Issue closure and status
+reasons. Completed/fixed requires actual completion. For duplicate, superseded,
+cancelled or not planned, record why and link any known duplicate or replacement.
+Preserve actual work and condition status, including outstanding protected or
+admitted work. Fabricate no PR, Step or Outcome. Ordinary authorized disposition
+requires no extra value or Decision. Substantive authority changes still follow
+the Decision path. This grants no executor or reviewer termination authority.
 
-The owner may also use the project's supported Issue closure and status-reason
-path to record completed/fixed after actual completion is established, or to
-dispose of an Issue as duplicate/superseded, cancelled or not planned under
-current owner authority. Preserve outstanding protected or admitted work and
-use the existing Decision path for a substantive authority change when it
-applies. For a non-completion disposition, record a concise reason and link
-the duplicate or replacement when known. Preserve the actual work and condition
-status, without a fabricated PR, Step or Outcome. Recording an ordinary authorized
-disposition needs no extra closure-policy value or Decision. Executors and
-reviewers gain no termination authority from this path.
+**Unclear or historical intent.** Missing, invalid or conflicting metadata
+prevents automatic closure. Reconcile intent at authoring, review or continuation
+using current authority. Reuse clear permission and seek only genuinely missing
+owner choices. Refusal alone selects no policy and creates no condition, indefinite
+hold, extra approval, scheduled review or checker.
 
-Missing, invalid or conflicting metadata must fail safe against automatic
-closure. Reconcile genuinely missing intent through existing Task authority at
-the relevant authoring/review/continuation point. A protective refusal to close
-is not evidence that the owner selected the condition-based mode, and must not
-become a perpetual procedural hold, invented condition or second approval ritual. Reuse
-clear existing permission; obtain an actual missing owner decision only when
-needed. This adds no scheduled review duty, universal form or checker.
-
-Preserve historical and already-admitted Task authority, explicit earlier holds,
-terminal Step/Outcome identity and immutable releases. Do not rewrite old Issue
-bodies, replay terminal Steps or silently reinterpret their closure terms under
-this change. Reconcile a genuine authority change through the existing trusted
-Decision mechanism. New shared guidance alone neither modifies nor qualifies a
-consumer runtime; consumer adoption and supported version-specific mechanisms
-remain separately owned.
+Preserve historical and admitted authority, explicit holds, immutable releases
+and terminal Step and Outcome identity. Never rewrite old charters, replay
+terminal Steps or reinterpret closure terms silently. Use trusted Decisions
+for real changes. Shared guidance neither modifies nor qualifies a runtime.
 
 <a id="TH-027"></a>
 **TH-027 — Proportionate local bindings.**
 
-Keep evidence and continuation proportionate in existing Issue/artifact/review
-records. This protocol introduces no universal schema, registry, state machine,
-automated gate, mandatory tooling or product execution mechanism. Technical
-product fields can evolve without changing shared meaning; changes to authority,
-warning disclosure or mandatory operator work need the applicable owner decision.
-Shared-protocol adoption, a product upgrade and client-adapter compatibility are
-separate project-owned decisions; none implies the others.
+Use existing Issue, artifact and review records proportionately. No universal
+schema, registry, state machine, automated gate, tool or execution mechanism
+is required. Technical fields may evolve independently of shared meaning.
+Changes to authority, warning disclosure or mandatory operator work require
+the applicable owner's decision. Protocol adoption, product upgrades and
+client compatibility remain separate project decisions.
 
 <a id="TH-029"></a>
 **TH-029 — Effective Project Instructions change and live reconciliation.**
