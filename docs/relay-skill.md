@@ -1,5 +1,10 @@
 # Native Codex Relay Skill
 
+**Scope after cutover.** Use [Codex Native](native.md) for new local work,
+including direct manual Codex assignments. The lifecycle instructions below
+continue to govern prior assignments through recovery and completion.
+Relay installation and product guidance apply only within their own scope.
+
 [Task 57 Step 3 Decision](https://github.com/jresearchsoftware/shared-governance/issues/57#issuecomment-6367694493)
 selects the native VibeVM path. This change remains proposed until independently
 accepted. The separate [standalone PR 64](https://github.com/jresearchsoftware/shared-governance/pull/64)

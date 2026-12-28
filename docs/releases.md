@@ -161,15 +161,22 @@ permission friction. Neither Task 74's PATCH exception nor the Relay-only
 transition below changes that classification. See [Task 84 coverage](task-84/step-1/README.md)
 and the [Step 2 window reconciliation](task-84/step-2/README.md).
 
-For a producer Task whose deliverable includes publication, select the
-condition-based mode (`keep-open` in the current producer Relay authoring
-binding) and describe successful publication of the exact accepted
-version/revision next to the one closure field. Source acceptance/merge, package publication and later
-consumer adoption are distinct. The source PR uses a non-closing reference.
-After all actual Task conditions are verified, already-authorized trusted closure
-needs no new discretionary owner choice. If final merge itself completes a Task,
-the final-result mode uses the designated final PR's native closing link. Historical
-Tasks retain their admitted authority and then-supported mechanism.
+For producer work that includes publication, record successful publication
+of the exact accepted version and revision as a completion condition. Use a
+non-closing source PR reference. Verify publication and all other agreed
+conditions before closing under existing authority. Source acceptance, merge,
+package publication and consumer adoption remain separate.
+
+For new [Codex Native](native.md) work, state the condition in plain language
+on the Issue. No closure field or mode is required. If merge alone completes
+the work, use a closing link only when closure is authorized.
+
+Existing assignments retain their admitted authority and closure mechanism.
+Where the retained binding requires a closure field, select its condition-based
+mode for publication (Relay `keep-open`) and describe the condition beside
+the field. Already-authorized closure needs no renewed decision once all
+conditions are verified. For final-result mode, use the designated final PR's
+native closing link when merge itself completes the Task.
 
 Task 65 prepares **6.0.0 MAJOR** against accepted 5.2.3. Package Versioning's
 existing cadence/actual-compatibility rules now require explicit floor and

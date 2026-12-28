@@ -13,9 +13,9 @@ boot routing, with no native Codex Skills or executable capabilities.
 Workflow-aware GitHub repository governance is an additional explicitly adopted
 topic with conditional setup/protection guidance; it does not apply settings.
 Package-versioning and task-handoff require explicit project adoption and preserve
-existing locally owned policies. [Manual task handoff](docs/manual-task-handoff.md)
-and [native self-adoption](docs/self-adoption.md)
-illustrates this repository's Issue-owned execution path and local client binding.
+existing locally owned policies. Use [Codex Native](docs/native.md) for new local work.
+See [manual task handoff](docs/manual-task-handoff.md) for prior assignments
+and [native self-adoption](docs/self-adoption.md) for accepted source binding.
 For its independent assessments this producer explicitly adopts the full accepted
 Independent Review protocol. Other consumers still select that topic separately.
 The installed [package changelog](packages/development-governance/CHANGELOG.md)

@@ -96,7 +96,15 @@ content does not define Issue, execution, publication or review authority.
 - Continue evidence-backed corrections within scope. Stop on missing authority,
   ambiguous external mutation or an unclear next correction, preserving work.
 
-For ChatGPT conversations, the following producer-owned rule also appears in
+## Local execution
+
+For new work read [Codex Native](docs/native.md). This producer uses Codex
+directly, including manual assignments. Apply Task Handoff and its manual
+binding only to work already governed by them at cutover. Resolve that
+history before choosing a route. Independent Review remains mandatory.
+The installed Relay Skill covers product-specific work and recovery only.
+
+For existing ChatGPT conversations, the following producer-owned rule also appears in
 [custom.md](chatgpt/custom.md) for complete Project Instructions generation:
 
 The assistant must not initiate, suggest or route this project's conversations from ChatGPT Chat to Work. Keep the existing Chat as the control surface. Disclose unavailable Chat capabilities without transfer to Work. Respect higher-priority instructions; this rule governs assistant conduct, not platform enforcement.
@@ -121,12 +129,12 @@ boot/slot routes, preserving their conditional applicability:
   or an earlier implementation constraint can be revised.
 - Read `package-versioning.md` for package lifecycle work, together with this
   producer's [release policy](docs/releases.md).
-- Read `task-handoff.md` for governed execution, handoff or continuation, together
+- Read `task-handoff.md` for retained governed work, together
   with the [manual client binding](docs/manual-task-handoff.md), including its
   executor-owned PR Draft/Ready operations and verified Outcome recovery.
 - Read the full `independent-review.md` for relevant independent review
   activities. Its methodology is mandatory for this producer's independent
-  assessments; unrelated tasks skip it. Task Handoff retains lifecycle ownership.
+  assessments; unrelated tasks skip it. Task Handoff retains lifecycle ownership for retained work.
 - Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.4/vibevm/vibespecs/protocols/small-improvements.md)
   from the accepted materialized slot for deferred small source corrections and
   when preparing an authorized source-changing Task, its first source-changing
@@ -204,7 +212,7 @@ the effective Task and actual result. For mechanical changes without a
 consequential design choice, ordinary review suffices. Route new evidence that
 defeats a material premise through the existing owner/Decision mechanism.
 
-In substantive owner-facing ChatGPT analysis, assess FPF applicability for
+In substantive owner-facing analysis, assess FPF applicability for
 choices about requirements, constraints, workflows, architecture, trade-offs
 or material continuation. When a method materially changes the conclusion,
 give its pattern ID, verified edition or revision and briefly explain its effect.

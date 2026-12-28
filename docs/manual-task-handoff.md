@@ -1,5 +1,10 @@
 # Manual Codex task handoff
 
+**Scope after cutover.** Use [Codex Native](native.md) for new local work,
+including direct manual Codex assignments. The lifecycle instructions below
+continue to govern prior assignments through recovery and completion.
+Relay installation and product guidance apply only within their own scope.
+
 This is this repository's local Issue/AGENTS/client binding, not another Task
 charter or universal prompt schema. Root AGENTS adopts task-handoff through
 [native self-adoption](self-adoption.md). During authoring/review, read applicable
