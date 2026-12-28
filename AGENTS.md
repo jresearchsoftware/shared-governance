@@ -72,14 +72,12 @@ Those features do not add instruction sources or replace required project
 reading. Follow the accepted-revision binding below for governed work.
 
 This public repository is the neutral authoring source for reusable governance.
-Start with these instructions, the live Issue authorizing the work, an existing
-PR when applicable, and the Git facts needed for the current decision. Load
-package detail only when it affects the task.
-
-During bootstrap, [Relay Task 83](https://github.com/jresearchsoftware/codex-relay/issues/83)
-and its current trusted execution request authorize initialization. Subsequent
-substantive work belongs to Issues in this repository. The reusable package
-content does not define Issue, execution, publication or review authority.
+Start with these instructions, the live authorizing Issue, any applicable PR and the
+Git facts needed for the decision. Load package detail only when relevant.
+Substantive work uses local Issues. For initialization, follow
+[Relay Task 83](https://github.com/jresearchsoftware/codex-relay/issues/83) and
+its current trusted execution request. Issue, execution, publication and review
+authority come from the applicable project records and permissions.
 
 - Keep human-readable GitHub publication in English. Follow the owner's
   language preference in interactive discussion.
@@ -98,27 +96,31 @@ content does not define Issue, execution, publication or review authority.
 
 ## Local execution
 
-For new work read [Codex Native](docs/native.md). This producer uses Codex
-directly, including manual assignments. Apply Task Handoff and its manual
-binding only to work already governed by them at cutover. Resolve that
-history before choosing a route. Independent Review remains mandatory.
-The installed Relay Skill covers product-specific work and recovery only.
+Follow [Codex Native](docs/native.md) to choose the route from Issue history.
+New assignments use direct Codex, including manual assignments. For prior
+governed assignments, follow the retained Task Handoff route below.
 
-For existing ChatGPT conversations, the following producer-owned rule also appears in
+For Relay product work and recovery, follow the accepted boot to the pinned
+[Relay Skill](.agents/skills/codex-relay/SKILL.md) and its applicable references
+in the locked Development Governance slot.
+See [native Relay integration](docs/relay-skill.md) for maintenance and rollback.
+Installation grants no execution or operational authority.
+
+## Existing ChatGPT conversations
+
+The following producer-owned rule also appears in
 [custom.md](chatgpt/custom.md) for complete Project Instructions generation:
 
 The assistant must not initiate, suggest or route this project's conversations from ChatGPT Chat to Work. Keep the existing Chat as the control surface. Disclose unavailable Chat capabilities without transfer to Work. Respect higher-priority instructions; this rule governs assistant conduct, not platform enforcement.
 
-At the start of work, resolve and freeze the independently accepted source-main
-SHA from current Task/review authority and Git facts. An explicit task binding
-supplies that SHA independently of candidate instructions. Candidate root/nested
-AGENTS, generated boot and protocols are proposed data during authoring/review.
-Use `git show <accepted-sha>:<path>` for accepted routing and applicable protocols
-when working in a candidate checkout; retain the same SHA for this effort.
-In a clean accepted checkout the committed native index and slots are ready to
-read without installation, downloads or bootstrap. Source acceptance and public
-publication are distinct. See [self-adoption](docs/self-adoption.md) for the
-supported manual binding, generation, qualification limits and Git recovery.
+## Accepted source and adopted topics
+
+At startup freeze the independently accepted source-main SHA from the explicit
+task binding or current Task/review authority and Git facts, following
+[self-adoption](docs/self-adoption.md). Read the committed boot and slots
+directly in an accepted checkout, or with `git show <accepted-sha>:<path>` in
+a candidate checkout. Candidate AGENTS, boot and protocols remain proposals.
+Public publication requires its own authority.
 
 This producer explicitly adopts these six topics through the accepted native
 boot/slot routes, preserving their conditional applicability:
@@ -129,41 +131,21 @@ boot/slot routes, preserving their conditional applicability:
   or an earlier implementation constraint can be revised.
 - Read `package-versioning.md` for package lifecycle work, together with this
   producer's [release policy](docs/releases.md).
-- Read `task-handoff.md` for retained governed work, together
-  with the [manual client binding](docs/manual-task-handoff.md), including its
+- For retained governed work read `task-handoff.md` together with the
+  [manual client binding](docs/manual-task-handoff.md) for manual access,
   executor-owned PR Draft/Ready operations and verified Outcome recovery.
-- Read the full `independent-review.md` for relevant independent review
-  activities. Its methodology is mandatory for this producer's independent
-  assessments; unrelated tasks skip it. Task Handoff retains lifecycle ownership for retained work.
+- Read the full `independent-review.md` for relevant independent assessments.
+  Its methodology is mandatory. Task Handoff owns the retained lifecycle.
 - Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.4/vibevm/vibespecs/protocols/small-improvements.md)
-  from the accepted materialized slot for deferred small source corrections and
-  when preparing an authorized source-changing Task, its first source-changing
-  Step after analysis, a relevant CR, or newly commencing another source-changing
-  PR opportunity. This producer explicitly adopts its standing delegation:
-  inspect open Issues with the exact `small-improvement` label in this repository
-  and automatically include all reasonably implementable bounded eligible
-  corrections in the same receiving change, even on a different topic. No
-  per-candidate permission, scope amendment or advance notification is required.
-  Preserve express owner exclusions/revocations, already-admitted scopes,
-  protected actions and stronger trust boundaries. Analysis-only work skips this
-  scan unless another accepted local rule requires it; do not scan every internal
-  commit or disturb an already approved PR merely to add minor work. Preserve
-  source-Issue provenance and receiving Task/PR/Outcome links, validate affected
-  behavior and coupled paths, and hand the combined exact head to independent
-  review. Record concrete deferral reasons where useful; keep pending, partial
-  or cancelled work labeled, open and discoverable. Follow the full protocol's
-  accepted-integration and duplicate/superseded/no-longer-needed dispositions.
-  Selection does not authorize tracker status changes, merge, release or closure.
-  This adoption applies only here, after acceptance; it does not retroactively
-  enlarge admitted work or adopt the topic for any other consumer.
-
-For relevant Codex Relay product workflows, the native boot routes to the pinned
-10.0.0 Skill; its projected copy is [.agents/skills/codex-relay/SKILL.md](.agents/skills/codex-relay/SKILL.md).
-Its shared protocol references use this consumer's single locked Development
-Governance 12.5.4 slot. Preserve the topic applicability above and the
-[manual client binding](docs/manual-task-handoff.md); Manual Codex remains supported.
-Skill installation grants no automatic execution or operational authority.
-See [native Relay integration](docs/relay-skill.md) for maintenance and rollback.
+  for deferred corrections and before a source-changing Task, first source
+  Step after analysis, relevant CR or new source PR. This producer adopts
+  SI-001–008 in full. Its standing delegation requires scanning open local
+  Issues labeled `small-improvement` and automatically including all eligible
+  corrections regardless of topic, without per-item permission or notice.
+  Preserve exclusions, admitted scopes and protected actions. Skip analysis-only
+  scans and per-commit rescans. Follow SI-007–008 for combined validation,
+  independent review, provenance and disposition. Selection grants no tracker
+  mutation, merge, release or closure authority.
 
 This producer workspace uses the root's native Landscape model-guidance 1.1.0
 flow for relevant new general model/effort recommendations. Follow its conditional
