@@ -1,5 +1,5 @@
 schema = 1
-source_hash = "sha256:aa17033b52e38a1953754c2c1661e0e2d6aee34646bb1c3e661ee6940dbcc2e6"
+source_hash = "sha256:70fd2176bf3450d0d7f8cf3c55f35c1cfdb4cfb797ba59a1c46636874acbfd56"
 spec_format = "mixed"
 
 [[file]]
@@ -96,4 +96,4 @@ sha256 = "e0a80b9dce4c8ace409b17eae0e19725c637c944012fab98ea4b5cfc7381882b"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/task-handoff.md"
-sha256 = "db3d3557b53847edb8ea505685ca1f3e109634897544ebced37cbf7b8451b61f"
+sha256 = "1e6ce6c33058edaec5f0b97142cd93d144ba91813107706647499545c9d58326"

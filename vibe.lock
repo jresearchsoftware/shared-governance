@@ -1,6 +1,6 @@
 [meta]
 generated_by = "vibe 1.0.15"
-generated_at = "2026-12-28T23:13:45Z"
+generated_at = "2026-12-28T23:19:41Z"
 schema_version = 7
 root_dependencies = [
     "flow:org.jresearch.ai/codex-relay@=10.0.0",
@@ -15,8 +15,8 @@ name = "development-governance"
 group = "org.jresearch.ai"
 version = "12.5.5"
 registry = "producer-source"
-source_url = "file:///tmp/shared169.9HDjzl/stage/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.5"
-content_hash = "sha256:aa17033b52e38a1953754c2c1661e0e2d6aee34646bb1c3e661ee6940dbcc2e6"
+source_url = "file:///tmp/shared169.9HDjzl/revised/vibevm/vibepacks/org.jresearch.ai/development-governance/v12.5.5"
+content_hash = "sha256:70fd2176bf3450d0d7f8cf3c55f35c1cfdb4cfb797ba59a1c46636874acbfd56"
 files_written = []
 admitted_by = "root-edge"
 source_kind = "registry"

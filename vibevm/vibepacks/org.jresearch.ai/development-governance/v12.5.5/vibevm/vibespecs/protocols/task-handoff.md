@@ -4,10 +4,11 @@
 **TH-001 — Explicit lifecycle adoption.**
 
 First check the owning project's explicit adoption and the assignment it covers.
-An Issue, installation, update or reading this file grants no authority and
-activates nothing. For work outside that binding, including standalone or
-manual work, follow the project's own authorization, evidence and review rules
-without adding Steps or Outcomes.
+Installation, updates and reading this file leave local authority intact and
+do not activate this protocol. The mere existence of an Issue neither adopts
+this workflow nor authorizes launch. Outside the binding, including standalone
+or manual work, follow local authorization, numbering, evidence and review
+procedures. This protocol requires no synthetic Step or Outcome there.
 
 For governed work, including manual execution, follow the same obligations
 through the project's supported mechanisms:
@@ -52,10 +53,11 @@ Manual assignment, authorized launch, an active Step or verifiable artifacts
 can establish a start. Missing execution evidence alone creates no prohibition.
 
 Reserve Draft, On Hold or needs owner decision for unagreed work, incomplete
-requirements, material choices, blocked dependencies or explicit restrictions.
-Reconcile all applicable holds under current owner authority before affected
-work. Keep Task readiness separate from [PR readiness](#TH-028). Neither a
-new label scheme nor a separate admission record is required.
+requirements, unresolved material choices, genuinely blocked dependencies or
+explicit restrictions. Reconcile all applicable holds under current owner
+authority before affected work. Keep Task readiness separate from
+[PR readiness](#TH-028). Neither a new label scheme nor a separate admission
+record is required.
 
 <a id="TH-003"></a>
 **TH-003 — Historical charter and authorized amendments.**
@@ -77,8 +79,8 @@ reviews, past discussion, copied prompts and upstream analysis carry no fresh
 execution or scope authority on their own.
 
 Completion and reopening preserve the charter, execution and acceptance history
-and Step numbering. Append substantive reasons, authority changes and new work
-as Decisions. Reopening alone dispatches nothing.
+and Step numbering. Append substantive reasons, authority changes and materially
+new work as Decisions. Reopening alone dispatches nothing.
 
 <a id="TH-005"></a>
 **TH-005 — Readable owner Decisions.**
