@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/test-release.py
       - name: Check accepted guidance selection and recovery
         run: python3 scripts/test-self-adoption.py
+      - name: Check native Codex role definitions and routes
+        run: python3 scripts/test-native-roles.py
       - name: Exercise human command interaction examples
         run: python3 scripts/test-human-command-interaction.py
       - name: Check content-agnostic ChatGPT projection
