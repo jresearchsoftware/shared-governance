@@ -17,6 +17,7 @@ git diff --check
 python3 scripts/qualify.py --export-ref HEAD
 python3 scripts/test-release.py
 python3 scripts/test-self-adoption.py
+python3 scripts/test-native-roles.py
 ```
 
 For Human Command Interaction examples, run

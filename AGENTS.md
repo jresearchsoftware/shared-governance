@@ -96,9 +96,15 @@ authority come from the applicable project records and permissions.
 
 ## Local execution
 
-Follow [Codex Native](docs/native.md) to choose the route from Issue history.
-New assignments use direct Codex, including manual assignments. For prior
-governed assignments, follow the retained Task Handoff route below.
+For Native work read the [six roles and review loop](docs/native.md).
+Resume the assigned role first. Fresh unassigned roots start as Project
+Manager on Windows and other or unknown targets, Task Coordinator on Debian.
+Use the actual project environment. Caller-assigned roles take precedence.
+For authorized tracked Native work, this project requests delegation through
+Coordinator to Developer and a fresh independent Reviewer, including rework,
+when supported and permitted. Ready alone does not complete the assignment.
+Preserve direct manual Codex and prior assignments under their original terms.
+For retained governed assignments follow the Task Handoff route below.
 
 For Relay product work and recovery, follow the accepted boot to the pinned
 [Relay Skill](.agents/skills/codex-relay/SKILL.md) and its applicable references
