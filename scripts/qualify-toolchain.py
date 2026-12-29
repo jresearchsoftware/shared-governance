@@ -146,13 +146,13 @@ def main():
         git(work, "restore", "--source=" + revision, "--", bootstrap)
         preparation.verify_producer(revision, work)
         report["generated_diff"] = git(work, "diff", "--stat")
-        # No frozen payload or effective Instructions text may change.
+        # No frozen payload may change.
         generated_tree = tree(work)
         for path, digest in original_tree.items():
             if (path.startswith("packages/development-governance/") and path not in
                     {"packages/development-governance/" + p for p in preparation.SOURCE_ARTIFACTS}
                     or path.startswith("vibevm/vibepacks/") or path.startswith(".agents/skills/codex-relay/")
-                    or path == "chatgpt/instructions.md" or any(path.startswith(h + "/") for h in historical)):
+                    or any(path.startswith(h + "/") for h in historical)):
                 require(generated_tree.get(path) == digest, "immutable or effective content changed: " + path)
         check = json.loads(run("mixed graph check", work, "check").stdout)
         member_routes = {preparation.PACKAGE + "/" + name for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md")}

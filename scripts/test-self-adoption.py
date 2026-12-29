@@ -85,21 +85,16 @@ class NativeAdoptionTests(unittest.TestCase):
                 target.write_bytes(original)
         EXPORTER.verify_producer(self.revision, self.work)
 
-    def test_manual_readiness_rule_is_accessible_through_native_and_local_routes(self):
-        authored = self.work / EXPORTER.PACKAGE / EXPORTER.HANDOFF
+    def test_native_handoff_is_accessible_through_the_local_binding_and_slot(self):
         installed = (self.slot / EXPORTER.HANDOFF).read_bytes()
-        self.assertEqual(installed, authored.read_bytes())
+        self.assertEqual(installed, (self.work / EXPORTER.PACKAGE / EXPORTER.HANDOFF).read_bytes())
         self.assertIn(b'<a id="TH-028"></a>', installed)
-        self.assertIn(b"Executor-to-review artifact readiness", installed)
-        # The human-owned agent route discovers the usable producer operations.
         root = (self.work / "AGENTS.md").read_text()
+        self.assertIn("docs/native.md", root)
         self.assertIn("docs/manual-task-handoff.md", root)
-        self.assertIn("PR Draft/Ready operations", root)
-        binding = (self.work / "docs/manual-task-handoff.md").read_text()
-        self.assertIn("gh pr ready N --repo jresearchsoftware/shared-governance --undo", binding)
-        self.assertIn("gh pr ready N --repo jresearchsoftware/shared-governance\n", binding)
-        self.assertIn("headRefOid", binding)
-        self.assertIn("task-45/step-7/scenarios.md", binding)
+        local = (self.work / "docs/native.md").read_text()
+        self.assertIn("exact head", local)
+        self.assertIn("verified head", local)
 
     def test_corrupt_slot_and_git_restore(self):
         target = self.slot / EXPORTER.HANDOFF
@@ -211,7 +206,7 @@ class NativeAdoptionTests(unittest.TestCase):
         path.write_bytes(original.replace(self.receipt["version"].encode(), b'0.0.0'))
         self.reject()
 
-    def test_relay_projection_and_inert_closure_drift_rejected(self):
+    def test_relay_projection_and_role_drift_rejected(self):
         skill = self.work / ".agents/skills/codex-relay/SKILL.md"
         if not skill.exists():
             self.skipTest("historical producer has no native Relay integration")
@@ -219,11 +214,8 @@ class NativeAdoptionTests(unittest.TestCase):
         skill.write_bytes(original + b"\nDrift\n")
         self.reject()
         skill.write_bytes(original)
-        lock = tomllib.loads((self.work / "vibe.lock").read_text())
-        relay = next(entry for entry in lock["package"]
-                     if (entry["group"], entry["name"]) == ("org.jresearch.ai", "codex-relay"))
-        closure = self.work / "vibevm/vibedeps/org.jresearch.ai.codex-relay" / relay["version"] / "vibe.lock"
-        closure.write_bytes(closure.read_bytes() + b"\n# changed evidence\n")
+        role = self.work / ".codex/agents/developer.toml"
+        role.write_bytes(role.read_bytes() + b"\n# local edit\n")
         self.reject()
 
     def test_relay_source_revision_root_dependency_and_projection_receipt_drift_rejected(self):

@@ -1,4 +1,8 @@
-# Optional Codex Relay workflow projection
+# Retained Codex Relay workflow projection
+
+For prior authorized work only. New assignments use [Native](native.md). Preserve
+these recovery surfaces until their open operations and separate withdrawal
+authority have been reconciled. The entries below document the original projection.
 
 This target-local workflow proposal is prepared under
 [Task #57](https://github.com/jresearchsoftware/shared-governance/issues/57)

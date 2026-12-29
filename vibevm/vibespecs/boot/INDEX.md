@@ -16,11 +16,11 @@ path = "vibevm/vibespecs/boot/00-authoring.md"
 kind = "static"
 
 [[entry]]
-path = "vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.5/vibevm/vibespecs/boot/development-governance.md"
+path = "vibevm/vibedeps/org.jresearch.ai.development-governance/13.0.0/vibevm/vibespecs/boot/development-governance.md"
 kind = "static"
 
 [[entry]]
-path = "vibevm/vibedeps/org.jresearch.ai.codex-relay/10.0.0/vibevm/vibespecs/boot/codex-relay.md"
+path = "vibevm/vibedeps/org.jresearch.ai.codex-relay/13.0.0/vibevm/vibespecs/boot/codex-relay.md"
 kind = "static"
 
 [[entry]]

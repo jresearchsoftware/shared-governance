@@ -5,17 +5,11 @@ The root virtual workspace has one stable member,
 a routine bump changes that value without moving the authoring tree. Frozen
 `0.1.0` remains at its historical path as retained source, outside membership.
 Historical exports discover the path from the selected commit's workspace.
-The current flow contains eleven conditional protocols and optional manually invoked
-ChatGPT maintenance files, with no boot hooks, native Skills, capability declarations
-or dependencies. Proportional-controls preserves its accepted
-baseline and adds the scoped Task 19 existing-proof and friction corrections;
-requirement-authority is conditionally read interpretive guidance, while
-package-versioning and task-handoff have explicit consumer-adoption applicability.
-Task-handoff is a manual-capable authority/result/continuation protocol; product
-schemas, execution authorization mechanisms and acceptance identity requirements
-stay project-owned. The shared execution-cycle Step definition and chronological
-authority apply on adoption; Direct/Deliberative strategies govern review-verdict
-publication, with owner-authorized overrides and project extensions.
+The current flow contains eleven conditional protocols and optional operator
+guides. Task Handoff supplies Native authority, attributable results, exact-result
+assessment, recovery and verified completion. Products own tooling, credentials
+and acceptance identity. Direct and Deliberative strategies preserve the
+distinction between agreed requirements and reserved choices.
 Workflow-aware GitHub repository governance is available for explicit adoption;
 its conditional setup, protection and verification guidance neither activates
 against existing local policy nor changes repository settings.
@@ -127,7 +121,7 @@ The overflow walks are synthetic. Relay's original incident supplies context
 and its owner chose the smaller solution for that project.
 [Relay owner Decision](https://github.com/jresearchsoftware/codex-relay/issues/269#issuecomment-7061897331)
 
-The complete generated [ChatGPT Project Instructions](../chatgpt/instructions.md)
+The historical [generated ChatGPT Project Instructions](https://github.com/jresearchsoftware/shared-governance/blob/538725500e9561aeb867a87bc77f89aeef88ca7f/chatgpt/instructions.md)
 now route to accepted local FPF guidance. TH-029 requires owner application and
 live readback when the accepted text differs or is unconfirmed, after integration
 and before Task completion. Source qualification supplies no live Settings

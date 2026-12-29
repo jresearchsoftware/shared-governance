@@ -7,13 +7,14 @@ import tomllib
 
 RELAY = "flow:org.jresearch.ai/codex-relay"
 SHARED = "flow:org.jresearch.ai/development-governance"
-RELAY_VERSION = "10.0.0"
-RELAY_PIN = (RELAY_VERSION, "5cc8d97d6c88eb77c15d640c1e022974036d5037",
-             "sha256:feb84ec2551c558e15230f20e5ed471335139c0201a854b4a5d16f6fc6346bdf")
-RELAY_SOURCE = "c2fed9a7edb1b9f9d6694b746f4be943669cb270"
-RELAY_DISTRIBUTION_HASH = "3451635330cd96379e5009314e5f39f46840138e8a24d4a0c1799de611549c5b"
+RELAY_VERSION = "13.0.0"
+RELAY_PIN = (RELAY_VERSION, "3d64267e2f61033111cbd57f24575fb2b971952b",
+             "sha256:1091000a884d95fd3eab83a7fd2e2b818383c7f21e16db674d0bf5a3fb9051d4")
+RELAY_SOURCE = "5ba1b9651132285c4e692dcfe13623c94704e89c"
+RELAY_DISTRIBUTION_HASH = "f2a5f178a3f6fa7497e8af44cca6916cf1c31083aba03f76f3bab473612b3435"
 SHARED_REQUIREMENT = ">=12.1.0"
 SLOT = f"vibevm/vibedeps/org.jresearch.ai.codex-relay/{RELAY_VERSION}"
+ROLES = {"architect", "bigboss", "coordinator", "developer", "project_manager", "reviewer"}
 LANDSCAPE = {
     "flow:org.jresearch.ai/landscape-model-guidance": (
         "1.1.0", "a810317f87fb4378be19edb04506444553f60148",
@@ -136,4 +137,12 @@ def check(root, authored, vibe_hash):
     require(receipt == dict(schema=1, skill="codex-relay",
             file=[dict(path=k, sha256=v) for k, v in hashes(skill).items()]), "native projection receipt")
     require(not (root / ".codex/skills/codex-relay").exists(), "competing legacy Skill")
+    roles = {f".codex/agents/{name}.toml": skill[f"roles/{name}.toml"] for name in sorted(ROLES)}
+    for path, data in roles.items():
+        target = root / path
+        require(not target.is_symlink() and target.read_bytes() == data, "projected role " + path)
+    role_receipt = root / ".codex/.codex-relay-roles.json"
+    require(not role_receipt.is_symlink() and json.loads(role_receipt.read_bytes()) == {
+        "schema": 1, "package": RELAY.removeprefix("flow:"), "version": RELAY_VERSION,
+        "files": hashes(roles)}, "native role ownership receipt")
     return {"version": RELAY_VERSION, "shared_version": shared_version, "files": len(skill)}

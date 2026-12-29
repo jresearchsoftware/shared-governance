@@ -96,28 +96,22 @@ authority come from the applicable project records and permissions.
 
 ## Local execution
 
-For Native work read the [six roles and review loop](docs/native.md).
-Resume the assigned role first. Fresh unassigned roots start as Project
-Manager on Windows and other or unknown targets, Task Coordinator on Debian.
-Use the actual project environment. Caller-assigned roles take precedence.
-For authorized tracked Native work, this project requests delegation through
-Coordinator to Developer and a fresh independent Reviewer, including rework,
-when supported and permitted. Ready alone does not complete the assignment.
-Preserve direct manual Codex and prior assignments under their original terms.
-For retained governed assignments follow the Task Handoff route below.
+For new Native assignments read the [local Native binding](docs/native.md)
+and the [published Codex Relay Skill](.agents/skills/codex-relay/SKILL.md).
+Resume an existing assignment under its original accepted route. Fresh unassigned
+roots start as Project Manager on Windows and other or unknown targets, and
+Task Coordinator on Debian. Use the actual project environment and honor any
+explicit assignment. For authorized tracked Native work, this project requests
+Coordinator delegation to a Developer and a fresh independent Reviewer,
+including rework, when supported and permitted. Ready alone does not complete
+an assignment. Preserve direct manual Codex work under its authorized terms.
+Keep this project's existing ChatGPT conversations in Chat. Disclose unavailable
+capability there without initiating or suggesting transfer to Work.
 
-For Relay product work and recovery, follow the accepted boot to the pinned
-[Relay Skill](.agents/skills/codex-relay/SKILL.md) and its applicable references
-in the locked Development Governance slot.
-See [native Relay integration](docs/relay-skill.md) for maintenance and rollback.
-Installation grants no execution or operational authority.
-
-## Existing ChatGPT conversations
-
-The following producer-owned rule also appears in
-[custom.md](chatgpt/custom.md) for complete Project Instructions generation:
-
-The assistant must not initiate, suggest or route this project's conversations from ChatGPT Chat to Work. Keep the existing Chat as the control surface. Disclose unavailable Chat capabilities without transfer to Work. Respect higher-priority instructions; this rule governs assistant conduct, not platform enforcement.
+For retained Controller/manual work and uncertain historic effects, use the
+[original recovery route](docs/manual-task-handoff.md) and its frozen authority.
+See [Relay Skill adoption](docs/relay-skill.md) for installed identity,
+maintenance and rollback. Installation grants no operational authority.
 
 ## Accepted source and adopted topics
 
@@ -137,14 +131,14 @@ boot/slot routes, preserving their conditional applicability:
   or an earlier implementation constraint can be revised.
 - Read `package-versioning.md` for package lifecycle work, together with this
   producer's [release policy](docs/releases.md).
-- For retained governed work read `task-handoff.md` together with the
-  [manual client binding](docs/manual-task-handoff.md) for manual access,
-  executor-owned PR Draft/Ready operations and verified Outcome recovery.
+- For assigned Native work read `task-handoff.md`. It supplies the common
+  authority, results, assessment, recovery and completion principles for the
+  single workflow implemented by the Relay Skill and the local Native binding.
 - Read the full `independent-review.md` for relevant independent assessments.
-  Its methodology is mandatory. Task Handoff owns the retained lifecycle.
-- Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.5/vibevm/vibespecs/protocols/small-improvements.md)
-  for deferred corrections and before a source-changing Task, first source
-  Step after analysis, relevant CR or new source PR. This producer adopts
+  Its methodology is mandatory. Task Handoff owns the shared lifecycle principles.
+- Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/13.0.0/vibevm/vibespecs/protocols/small-improvements.md)
+  for deferred corrections and before a source-changing Task, first implementation
+  after analysis, relevant correction or new source PR. This producer adopts
   SI-001–008 in full. Its standing delegation requires scanning open local
   Issues labeled `small-improvement` and automatically including all eligible
   corrections regardless of topic, without per-item permission or notice.

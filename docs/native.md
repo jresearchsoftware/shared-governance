@@ -1,10 +1,14 @@
 # Codex Native for Shared Governance
 
-This local binding implements [#167](https://github.com/jresearchsoftware/shared-governance/issues/167)
-on the [Native foundation](https://github.com/jresearchsoftware/shared-governance/issues/143#issuecomment-8155673328).
-It applies after integration into accepted main. Use the [accepted source](self-adoption.md)
-for every assignment, including review of changes to these instructions.
-Candidate role files cannot authorize their own use or acceptance.
+This binding applies after acceptance of [#171](https://github.com/jresearchsoftware/shared-governance/issues/171).
+Follow the official [Skill](../.agents/skills/codex-relay/SKILL.md), its
+[workflow](../.agents/skills/codex-relay/references/workflow.md) and
+[role guidance](../.agents/skills/codex-relay/references/roles.md) with the local
+rules below. The Skill leaves adoption to the consumer. Shared Governance
+explicitly adopts the revised shared Task Handoff principles for its Native
+workflow. They govern the same records, responsibilities and handoffs.
+Use [accepted source](self-adoption.md) for every assignment, including reviews
+of changes to these instructions.
 
 ## Choose the route from the Issue history
 
@@ -16,10 +20,8 @@ review channels. Reconcile an uncertain run or write before doing it again.
 This includes the transition itself. An unstarted backlog item can use Native
 once authorized, respecting any existing holds and explicit conditions.
 
-For new assignments work directly in Codex. No ChatGPT Project Instructions,
-Relay launch, numbered Step, typed Decision, machine Outcome, executable
-change request or closure field is needed. Retained files and installed
-automation do not trigger their use. Do not start a parallel Relay run.
+Work directly in Codex for new assignments. Use ordinary Issue and PR records.
+Use the retained tooling only for an existing authorized assignment or effect.
 
 ## From assignment to result
 
@@ -36,7 +38,7 @@ and newly assigned roles. An existing PM can reread accepted guidance without
 losing history. Do not assume that rereading reloads feature flags or replaces
 instructions in an existing child. Preserve active assignments.
 
-Select the corresponding native type from [.codex/agents](../.codex/agents)
+Select the corresponding installed Relay type from [.codex/agents](../.codex/agents)
 when available. Use the accepted boot and [project rules](../AGENTS.md)
 for applicable protocols, FPF, delegation, models and effort. Role names do
 not set profiles or grant permissions. Respect Subagents Off and runtime limits.
@@ -132,7 +134,7 @@ the same Draft PR. Include `Execution workflow: Native`, the Issue link,
 assignment attribution, head, behavior, checks, limitations and handoff
 status in the PR. Verify
 repository, author, base, branch, head and body before marking the completed
-candidate Ready. Keep incomplete or uncertain work Draft. Read back Ready
+candidate Ready. Keep incomplete or uncertain handoffs Draft. Read back Ready
 and the same head. Return the result to
 Coordinator and own CI through completion, including annotations and relevant
 skips. Reuse valid exact-result checks. Correct in-scope failures even if
@@ -142,7 +144,7 @@ review has already started.
 
 Accept an initially fresh assignment only if independent of implementation.
 Disclose prior involvement or conflict and request replacement if necessary.
-Read the full accepted [Independent Review protocol](../vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.5/vibevm/vibespecs/protocols/independent-review.md).
+Read the full accepted [Independent Review protocol](../vibevm/vibedeps/org.jresearch.ai.development-governance/13.0.0/vibevm/vibespecs/protocols/independent-review.md).
 Inspect live requirements, the complete result and primary evidence. Trace
 indirect consumers, failure and recovery paths. Challenge assumptions and
 test realism. Aggregate findings with severity, authority, origin, exact
@@ -185,29 +187,23 @@ does not adopt its recommendations.
 
 Use only authorized GitHub channels. If the Native GitHub broker is available
 and enabled here, explicitly select Writer for development and Reviewer for
-review with this repository. Follow the [broker procedure](https://github.com/jresearchsoftware/codex-relay/blob/aab3981e762ee5188041f4cc836076df5c1ed5cb/deploy/native-github/README.md)
+review with this repository. Follow the [broker procedure](https://github.com/jresearchsoftware/codex-relay/blob/5ba1b9651132285c4e692dcfe13623c94704e89c/deploy/native-github/README.md)
 with `relay-native-github writer jresearchsoftware/shared-governance` or
 `relay-native-github reviewer jresearchsoftware/shared-governance` as the
 command prefix. Verify actor identity and scope. Otherwise use
 the existing authorized project channel within its capabilities. Never borrow
 an identity or infer access from role files.
 
-Reviewer refreshes authority and head before posting an English review bound
-to the full `commit_id`. Use APPROVE or REQUEST_CHANGES only for the actual
-judgment with applicable authority. Preserve the [local publication boundary](../chatgpt/custom.md)
-in the Native conversation. Before publishing a negative review, Change
-Request, REQUEST_CHANGES or CHANGES REQUIRED, show the owner all findings,
-discuss them and wait for explicit authorization to publish. Keep the
-classification intact. This restriction excludes ordinary executor results,
-neutral decisions and authorized positive Direct approval.
-
-For example, Reviewer returns all findings on head A privately to Coordinator.
-Coordinator relays the complete assessment and revision to PM. PM presents
-them in the owner conversation and records the actual decision. If the owner
-withholds publication, PM relays the hold through Coordinator to that Reviewer.
-Keep the findings private and continue authorized internal corrections.
-Send explicit permission back through the same chain, check its scope before
-posting, and never apply permission for A to a different assessment on B.
+For assigned Native work governed by this binding, the independent Reviewer
+may publish an attributable English `APPROVE` or `REQUEST_CHANGES` for the
+verified current head within the agreed scope and eligible Reviewer identity.
+Verify authority, strategy, holds, full `commit_id` and current head before
+publication. Direct assessment uses this standing delegation when its criteria
+are met. For Deliberative work, return a substantive assessment for owner
+discussion and await the applicable owner disposition before approval. Use the
+actual judgment and preserve publication limits from the assignment. Earlier
+assignments keep their original publication authority, including any required
+preview and explicit permission for negative review.
 
 Record evaluator and publisher, verify repository, actor,
 review ID, state, commit and current head. An attributable COMMENTED assessment
@@ -215,16 +211,21 @@ via the author account cannot supply native approval. If stronger identity
 or permission is required and missing, keep that action pending. Return
 evidence and limits through Coordinator to PM.
 
-PM integrates only with applicable owner authority. Refresh scope, holds,
+For assigned Native work governed by this binding, PM maintains the Issue and
+may integrate an independently accepted result within the owner-authorized
+scope after verifying required checks and holds. Refresh scope, holds,
 repository, destination, source branch, Ready state, accepted full head,
 independent verdict, required identities, checks, warnings, integration risks
-and downstream effects. For authorized squash use an atomic expected-head
-guard. Reassess base movement separately. Verify merged head, squash SHA,
-destination, Issue and applicable post-merge checks. Confirm any remaining
-publication, deployment or settings obligations separately under their own
-authority. Use a closing link only for authorized completion on merge.
-Otherwise keep the Issue open until all agreed conditions hold and closure
-is authorized. Verify the resulting state and report links and limitations.
+and downstream effects. Use the authorized integration channel with an atomic
+expected-head guard. Reassess base movement separately. Verify the integrated
+head, destination, resulting commit, Issue and applicable post-merge checks.
+Confirm any remaining publication, deployment or settings obligations separately
+under their own authority. Use a closing link only for authorized completion on
+merge. PM may close an assigned Issue only after verifying all agreed conditions,
+including applicable publication and integration, and resolving applicable holds.
+Reserved owner decisions, manual publication, deployment, settings, access and
+cross-project operations retain their own authority. Verify the resulting state
+and report links and limitations.
 
 ## Architect
 
@@ -265,11 +266,10 @@ PRs, reviews, checks and external effects before retrying. An idle parent
 can have active children. Before replacing anyone settle overlapping work,
 preserve useful changes and transfer original authority and open obligations.
 
-## Replacing this local guidance
+## Local ownership
 
-This producer adapts [Relay's role cards](https://github.com/jresearchsoftware/codex-relay/blob/aab3981e762ee5188041f4cc836076df5c1ed5cb/docs/codex/role-cards.md)
-and [Native workflow](https://github.com/jresearchsoftware/codex-relay/blob/aab3981e762ee5188041f4cc836076df5c1ed5cb/docs/codex/native-workflow.md).
-Relay's standing GitHub permissions, deployment targets, notifications and
-infrastructure remain project-specific. This binding changes no exported
-protocol or consumer. Before replacing it with a shared Skill, compare actual
-assignment, correction, independent review and recovery in a reviewed adoption.
+Shared Governance owns target defaults, App Server routing, project bootstrap,
+checked publication identities, release policy and standing local delegation.
+The Skill supplies the portable work and role guidance. Historical work keeps
+its [original route](manual-task-handoff.md). Package installation and assignment
+roles confer no action authority.

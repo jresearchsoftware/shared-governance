@@ -9,7 +9,7 @@ The root explicitly adopts six conditional topics plus producer self-adoption,
 including the full Independent Review protocol for relevant independent review;
 the compact package boot preserves their applicability. Small Improvements
 is explicitly adopted as standing same-repository delegation at suitable authorized
-source-changing Task/Step/CR or newly commencing PR opportunities. Automatically
+source change, relevant correction or newly commencing PR opportunities. Automatically
 include all reasonably implementable bounded eligible candidates, regardless of
 topic, in the same combined change without per-candidate permission or advance
 notification. Preserve owner exclusions, admitted scopes and protected boundaries.
