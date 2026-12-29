@@ -187,7 +187,7 @@ def validate_payload(files, license_bytes, historical=False):
         allowed.add(REPOSITORY_GOVERNANCE)
     if tuple(map(int, version.split("."))) >= (2, 2, 0):
         allowed.add(INDEPENDENT_REVIEW)
-    if tuple(map(int, version.split("."))) >= (2, 3, 0):
+    if (2, 3, 0) <= tuple(map(int, version.split("."))) < (13, 0, 0):
         # Optional manually invoked maintenance assets, never boot/executable capabilities.
         allowed.update({"tools/chatgpt/project.py", "tools/chatgpt/base.md", "tools/chatgpt/README.md"})
     if tuple(map(int, version.split("."))) >= (2, 4, 0):

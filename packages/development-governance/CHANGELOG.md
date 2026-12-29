@@ -1,5 +1,14 @@
 # Development Governance changelog
 
+## 13.0.0
+
+- Adopt a Native Task Handoff contract with ordinary authority, assignments,
+  attributable results, exact-result independent review, recovery and verified
+  completion. Legacy execution records keep their frozen contract.
+- End ChatGPT Projects support in new versions and remove its maintenance tools.
+- Remove structured closure fields and aliases from new work. Existing projects
+  retain their accepted package and separately own adoption.
+
 ## 12.5.5
 
 PATCH. [Task Handoff](vibevm/vibespecs/protocols/task-handoff.md#TH-001)
