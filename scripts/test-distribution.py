@@ -95,6 +95,7 @@ class DistributionTests(unittest.TestCase):
         unchanged = set(protocols) - {DISTRIBUTION.HANDOFF, DISTRIBUTION.INDEPENDENT_REVIEW,
                                       DISTRIBUTION.VERSIONING, DISTRIBUTION.PROTOCOL, DISTRIBUTION.AUTHORITY,
                                       "vibevm/vibespecs/protocols/context-loading.md",
+                                      "vibevm/vibespecs/protocols/contract-and-decision-maintenance.md",
                                       DISTRIBUTION.REPOSITORY_GOVERNANCE}
         # Task 62 removes the ChatGPT receipt reference from the current guide;
         # retain the annotation-only historical guide comparison at accepted 3.0.0.
@@ -108,6 +109,10 @@ class DistributionTests(unittest.TestCase):
         stripped_gh = re.sub(rb'\n<a id="[A-Z]+-[0-9]{3}"></a>\n\*\*[^\n]+\*\*\n\n', b"\n",
                              annotated[DISTRIBUTION.REPOSITORY_GOVERNANCE])
         self.assertEqual(stripped_gh, historical[DISTRIBUTION.REPOSITORY_GOVERNANCE])
+        contract = "vibevm/vibespecs/protocols/contract-and-decision-maintenance.md"
+        stripped_contract = re.sub(rb'\n<a id="[A-Z]+-[0-9]{3}"></a>\n\*\*[^\n]+\*\*\n\n',
+                                   b"\n", annotated[contract])
+        self.assertEqual(stripped_contract, historical[contract])
         unchanged.add(DISTRIBUTION.ENGINEERING_METHODS)
         for name in unchanged:
             with self.subTest(meaning=name):
