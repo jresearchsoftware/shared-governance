@@ -142,7 +142,7 @@ review has already started.
 
 Accept an initially fresh assignment only if independent of implementation.
 Disclose prior involvement or conflict and request replacement if necessary.
-Read the full accepted [Independent Review protocol](../vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.4/vibevm/vibespecs/protocols/independent-review.md).
+Read the full accepted [Independent Review protocol](../vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.5/vibevm/vibespecs/protocols/independent-review.md).
 Inspect live requirements, the complete result and primary evidence. Trace
 indirect consumers, failure and recovery paths. Challenge assumptions and
 test realism. Aggregate findings with severity, authority, origin, exact

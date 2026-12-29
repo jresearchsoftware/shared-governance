@@ -142,7 +142,7 @@ boot/slot routes, preserving their conditional applicability:
   executor-owned PR Draft/Ready operations and verified Outcome recovery.
 - Read the full `independent-review.md` for relevant independent assessments.
   Its methodology is mandatory. Task Handoff owns the retained lifecycle.
-- Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.4/vibevm/vibespecs/protocols/small-improvements.md)
+- Read the full [small-improvements.md](vibevm/vibedeps/org.jresearch.ai.development-governance/12.5.5/vibevm/vibespecs/protocols/small-improvements.md)
   for deferred corrections and before a source-changing Task, first source
   Step after analysis, relevant CR or new source PR. This producer adopts
   SI-001–008 in full. Its standing delegation requires scanning open local

@@ -1,5 +1,13 @@
 # Development Governance changelog
 
+## 12.5.5
+
+PATCH. [Task Handoff](vibevm/vibespecs/protocols/task-handoff.md#TH-001)
+separates the common execution and review obligations from dispatch, GitHub
+publication, readiness and closure procedures. Existing rule IDs, adoption
+scope, manual and admitted recovery, both closure vocabularies and operator
+duties remain unchanged. No migration or additional action is required.
+
 ## 12.5.4
 
 PATCH. [TH-013 and TH-018](vibevm/vibespecs/protocols/task-handoff.md#TH-013)
