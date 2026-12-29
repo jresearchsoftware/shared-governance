@@ -52,7 +52,10 @@ def check(export_ref=None):
             resolved = (path.parent / unquote(url.path)).resolve() if url.path else path
             require(resolved.is_relative_to(ROOT), f"{relative}: local link escapes checkout")
             if not resolved.exists():
-                legacy_evidence = LEGACY_EVIDENCE.match(relative.as_posix()) and relative.as_posix() in legacy_paths
+                name = relative.as_posix()
+                legacy_evidence = (LEGACY_EVIDENCE.match(name) and name in legacy_paths and
+                                   data == subprocess.check_output(
+                                       ["git", "show", f"{LEGACY_SOURCE}:{name}"], cwd=ROOT))
                 require(legacy_evidence and resolved.relative_to(ROOT).as_posix() in legacy_paths,
                         f"{relative}: broken local link to {target}")
                 historical_links += 1

@@ -14,7 +14,7 @@ It grants no execution, approval, merge, release, adoption or closure permission
 **IR-002 — Lifecycle and stronger local boundaries.**
 
 Where adopted, [task-handoff](task-handoff.md) owns result identity, assignment continuity,
-Decisions, Outcome routing and Direct/Deliberative acceptance. This protocol
+owner choices, attributable result delivery and Direct/Deliberative acceptance. This protocol
 substantiates the assessment; it creates no parallel acceptance authority.
 Preserve stronger project-owned reviewer identity, checks and protected boundaries.
 
@@ -39,7 +39,7 @@ replace or waive that goal.
 **IR-004 — Primary evidence and operational surface.**
 
 Inspect primary artifacts and relevant changed behavior. PR metadata, changed-file
-names, an implementer's Outcome, an earlier PASS or green check summary are
+names, an implementer's result summary, an earlier PASS or green check summary are
 navigation and claims, not proof that the substantive result was reviewed.
 Read the complete substantive diff and affected source, generated output,
 interfaces or analogous primary evidence needed to assess the result. For an
@@ -99,7 +99,7 @@ authority and identity rules. For GitHub evidence, see
 <a id="IR-008"></a>
 **IR-008 — Primary warning surfaces.**
 
-Inspect applicable supported primary warning surfaces, including the Outcome
+Inspect applicable supported primary warning surfaces, including the result record
 and execution/job/check/runtime annotations when those belong to the binding.
 A log search for `warning` does not replace them. For every known material
 warning retain source, impact, scope, disposition, next action and evidence gaps.

@@ -20,15 +20,15 @@ no additional approval gate or permission to mutate another project.
 ## How owners and assistants discuss results
 
 In the relevant project's context, a working conversation often starts with a
-Codex Outcome, an independent review, a research report or a failed attempt.
+Codex result, an independent review, a research report or a failed attempt.
 The owner and assistant examine the evidence, clarify uncertainties and weigh
 findings and alternatives. They may settle on acceptance, a correction, a Task
 Decision, authorized continuation, further inquiry or no further work. Necessary
 Decisions, result links and handoffs are recorded in the project's existing
 canonical records.
 
-A common example is Outcome → discussion → Decision → authorized continuation
-→ later Outcome. A chat is a place to collaborate. It can cover several actions
+A common example is result → discussion → owner choice → authorized continuation
+→ later result. A chat is a place to collaborate. It can cover several actions
 and artifacts, stay open for discussion after a result, or be followed by a
 fresh chat that starts with a later result. Permission, scope, Task and assignment
 identity, formal acceptance, publication and completion follow the project's

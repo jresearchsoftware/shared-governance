@@ -10,7 +10,8 @@ publication credentials or legacy execution machinery. Bootstrap authority remai
 [Relay Task 83](https://github.com/jresearchsoftware/codex-relay/issues/83);
 later substantive work uses repository-local Issues.
 
-Use Python 3.11 or newer and Git for source and exact-commit flow export:
+Use Python 3.11 or newer and a full Git checkout for source and exact-commit
+flow export. Historical evidence is verified against frozen Git revisions.
 
 ```sh
 git diff --check

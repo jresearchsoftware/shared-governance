@@ -74,7 +74,7 @@ repeat scans per internal commit or for an already assessed opportunity without
 material change or new information. Link #12/#18 and Task #40/its PR in both
 directions; use neutral related-to links where automatic closing would bypass
 local ownership. State the source Issue IDs and delivered corrections in the PR
-and Outcome where used. Combined tests and one independent review of the combined
+and its durable result record. Combined tests and one independent review of the combined
 exact head cover the complete change. Keep #12 open until the accepted integrated
 result exists. If only the header example lands
 but its required fixture remains unfinished, record that partial result and keep

@@ -1,10 +1,10 @@
 schema = 1
-source_hash = "sha256:07f66f478a50adc64cb026f5aaa4f62c031f3b6e2647d7bed1cb3c5ef2b15bf4"
+source_hash = "sha256:c54c4d8e89bb84686136e69b072df322718e7296e6a922eaf6142836904c473d"
 spec_format = "mixed"
 
 [[file]]
 path = "CHANGELOG.md"
-sha256 = "6e984e401d4b2a1d1cd1e56e9c1f0193b21d6ab7f1cf6d29c7f64bcc34cc14cb"
+sha256 = "b9fa265cb91ad5eb47e23994c1a026bd5af3e75b5b56c7655e95706466b0c2b7"
 
 [[file]]
 path = "LICENSE"
@@ -36,11 +36,11 @@ sha256 = "6048e35654b84aeb8f12c89122816517ef8fad73f21f1da7479952233cdff465"
 
 [[file]]
 path = "vibevm/vibespecs/guides/onboarding.md"
-sha256 = "859664afa33199074f2ca6c482468da0cb482e3eea3e9bf6545fa5d8532c1591"
+sha256 = "af6fa11afab57894fb80a138552491c9ab9919058277e793df9921e7f0143852"
 
 [[file]]
 path = "vibevm/vibespecs/guides/small-improvements.md"
-sha256 = "e3a6384104eef1a4207c726251bf6ada1f55dd9d71d3c327b7765f2f9c31a714"
+sha256 = "c5788b45972703ca42b509acade1e7b073cd144a9c67df63770f58355eaf419c"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/context-loading.md"
@@ -48,7 +48,7 @@ sha256 = "a65b20cae499cb443d2abc2e0f4176e0d191ce848249daab859fe8056abddf48"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/contract-and-decision-maintenance.md"
-sha256 = "9ebf6f5760e7368d1091f6033e8d5c4d1d6d64bc82c3537b8f9af1c28cafdd3b"
+sha256 = "229c23e53c755b697f6686fdfd80fc48d587f571469043ab80eae65ee0ce1b6a"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/github-repository-governance.md"
@@ -60,11 +60,11 @@ sha256 = "205c158ba7c388e40c709959bf96a45346da3ce6266fa34ffad0b58ac1959790"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/independent-review.md"
-sha256 = "6df2e028c02ec8f6ee88467544dd76af878ad2d8c555c2228a36b81ec9376ec1"
+sha256 = "96aa4c90a594c01bbac712f0acf17159b379ca4ab680cecd8aa90f55a66b54c0"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/package-versioning.md"
-sha256 = "65314439821d754dcdf0631773a73bc6dc636e8951125aeeec07b85f3bb3bce8"
+sha256 = "e43e73ab61bf68238ee77ebe4b818e86ffe7bbd4888b3d4b3b6e619168d20a58"
 
 [[file]]
 path = "vibevm/vibespecs/protocols/proportional-controls.md"
