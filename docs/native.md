@@ -134,7 +134,7 @@ the same Draft PR. Include `Execution workflow: Native`, the Issue link,
 assignment attribution, head, behavior, checks, limitations and handoff
 status in the PR. Verify
 repository, author, base, branch, head and body before marking the completed
-candidate Ready. Keep incomplete or uncertain work Draft. Read back Ready
+candidate Ready. Keep incomplete or uncertain handoffs Draft. Read back Ready
 and the same head. Return the result to
 Coordinator and own CI through completion, including annotations and relevant
 skips. Reuse valid exact-result checks. Correct in-scope failures even if
@@ -216,15 +216,16 @@ may integrate an independently accepted result within the owner-authorized
 scope after verifying required checks and holds. Refresh scope, holds,
 repository, destination, source branch, Ready state, accepted full head,
 independent verdict, required identities, checks, warnings, integration risks
-and downstream effects. For authorized squash use an atomic expected-head
-guard. Reassess base movement separately. Verify merged head, squash SHA,
-destination, Issue and applicable post-merge checks. Confirm any remaining
-publication, deployment or settings obligations separately under their own
-authority. Use a closing link only for authorized completion on merge.
-PM may close an assigned Issue only after verifying all agreed conditions,
-including applicable publication, integration, and other remaining obligations
-and holds. Keep reserved owner decisions and separate manual publication,
-deployment, settings, access and cross-project operations under their own authority. Verify the resulting state and report links and limitations.
+and downstream effects. Use the authorized integration channel with an atomic
+expected-head guard. Reassess base movement separately. Verify the integrated
+head, destination, resulting commit, Issue and applicable post-merge checks.
+Confirm any remaining publication, deployment or settings obligations separately
+under their own authority. Use a closing link only for authorized completion on
+merge. PM may close an assigned Issue only after verifying all agreed conditions,
+including applicable publication and integration, and resolving applicable holds.
+Reserved owner decisions, manual publication, deployment, settings, access and
+cross-project operations retain their own authority. Verify the resulting state
+and report links and limitations.
 
 ## Architect
 

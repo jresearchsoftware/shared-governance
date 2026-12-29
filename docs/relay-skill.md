@@ -62,13 +62,15 @@ recovery and local edits. Changing the installed version leaves earlier authorit
 and outstanding effects bound to [their original terms](manual-task-handoff.md).
 
 [Relay PR #415](https://github.com/jresearchsoftware/codex-relay/pull/415) was open
-at `7dece7ddb1ea60d8c3f384cdd4379cb69b079230` during this qualification. It forks
-before the accepted role delivery and its source omits those role and script
-files. Its proposed infrastructure withdrawal removes the Controller and
-Rust Reviewer machinery used by the retained run/recovery routes. It preserves
-the Native Broker implementation in `deploy/native-github` (README changes there)
-and does not supply a replacement for in-flight legacy publication. Reconcile
-that upstream branch on its own accepted base and settle retained operations
-before any separately authorized infrastructure withdrawal. This adoption uses
-the published package, the current Native broker contract and the still-retained
-local recovery workflows. Neither candidate source nor publication implies Apply.
+at `7f3a02430d5be5f98739f89a25e2b0a8f5d8b184` against the published source
+`5ba1b9651132285c4e692dcfe13623c94704e89c`. The prior `7dece7d` candidate lacked
+the published role delivery. The reconciled head has the same complete VPM source
+tree `9b06d572114a877b320aa8db0c7b8132fe1216e7` as the published source, including
+all six role files, installer and Shared dependency route. The Native Broker
+changes under `deploy/native-github` are documentation for the retirement. The
+candidate removes the Controller and Rust Reviewer machinery and both legacy
+routing/publication-recovery workflow files in Relay. It adds a Native Project
+Root refresh workflow. That workflow serves accepted-root maintenance, while
+in-flight legacy publication still requires its original transport and authority.
+This adoption uses the published package and current Native broker. Settle
+retained effects before any separately authorized infrastructure withdrawal.
