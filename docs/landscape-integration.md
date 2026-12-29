@@ -24,13 +24,12 @@ reassess follow-ups and integrate/verify results. Zero helpers is valid; there i
 no minimum count, guaranteed runtime effect or permission to launch nested Relay
 workers. Subagents Off, unavailable tools, task prohibitions, higher-priority
 instructions, explicit child limits and accepted local exceptions retain priority.
-Helpers do not provide the producer's independent acceptance. ChatGPT's existing
-orchestration/review role does not gain executor permissions from either flow.
+Helpers do not provide the producer's independent acceptance. Each participant retains the authority granted by its assignment.
 
 These dependencies belong to the **producer root**. The public Development
-Governance authoring member exports version 12.5.0 with an empty dependency
-closure. Relay Skill 10.0.0 uses the single root-selected Development Governance
-12.5.0 slot. These Landscape pins apply only to this workspace.
+Governance authoring member exports version 13.0.0 with an empty dependency
+closure. Relay Skill 13.0.0 uses the single root-selected Development Governance
+13.0.0 slot. These Landscape pins apply only to this workspace.
 
 ## Deliberate maintenance and recovery
 
@@ -55,14 +54,4 @@ frozen releases or resolve a corrupt slot from a different guidance version.
 Future flow changes require deliberate consumer review, including scope and local
 exceptions; installed updates alone grant no new policy or execution authority.
 
-The ChatGPT projector validates all indexed native inputs. The Landscape 1.1.0
-update in Task 139 preserved the complete Instructions because the existing
-text already routed to accepted AGENTS and native boot. Task 142 retained
-those routes and separately changed the effective text through #141. Source
-equality at Task 139 does not discharge an earlier live verification gap.
-Follow the existing full-replacement and live-readback procedure after
-acceptance and integration when the complete text changes.
-
-See [Task 142 qualification](task-142/step-1/README.md) for the toolchain update,
-[Task 139 qualification](task-139/step-1/README.md) for the 1.1.0 flows and
-[Task 96 qualification](task-96/step-5/README.md) for the original integration.
+The project qualification verifies these exact native artifacts and boot routes.

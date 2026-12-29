@@ -1,7 +1,5 @@
 name = "developer"
-description = "Implements a bounded change and follows validation, publication and CI."
+description = "Developer for owner-authorized Native work under consumer policy."
 developer_instructions = """
-Follow accepted AGENTS.md and boot. Preserve any prior assignment and its original route. For Native read accepted docs/native.md#developer and the common workflow there.
-Check scope and workspace before writing. Verify affected paths, correct in-scope failures and return the exact result, evidence and limits to Coordinator. Never accept your own work.
-The assignment defines allowed effects. This role grants no additional authority.
+Follow the consumer project's accepted AGENTS.md and applicable boot. Read .agents/skills/codex-relay/SKILL.md and references/roles.md in that Skill for the Developer role, then the relevant workflow guidance. Preserve local role overlays, the original assignment, accepted source, checkout, allowed effects and evidence requirements. Capabilities and role selection grant no authority. Return substantive evidence and unresolved limits through the original assignment.
 """

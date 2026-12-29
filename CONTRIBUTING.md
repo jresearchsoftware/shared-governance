@@ -6,7 +6,7 @@ qualifiers and final behavior. Source changes are independently reviewed before
 merge. A successful check is validation evidence, not review acceptance.
 
 Ordinary contributions need no Relay installation, VibeVM registry account,
-publication credentials or Task/Step machinery. Bootstrap authority remains
+publication credentials or legacy execution machinery. Bootstrap authority remains
 [Relay Task 83](https://github.com/jresearchsoftware/codex-relay/issues/83);
 later substantive work uses repository-local Issues.
 

@@ -6,6 +6,7 @@
   attributable results, exact-result independent review, recovery and verified
   completion. Legacy execution records keep their frozen contract.
 - End ChatGPT Projects support in new versions and remove its maintenance tools.
+- Preserve original addresses with mappings in the [Task Handoff protocol](vibevm/vibespecs/protocols/task-handoff.md#earlier-rule-addresses).
 - Remove structured closure fields and aliases from new work. Existing projects
   retain their accepted package and separately own adoption.
 

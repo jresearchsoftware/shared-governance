@@ -32,8 +32,6 @@ jobs:
         run: python3 scripts/test-native-roles.py
       - name: Exercise human command interaction examples
         run: python3 scripts/test-human-command-interaction.py
-      - name: Check content-agnostic ChatGPT projection
-        run: python3 scripts/test-chatgpt-projection.py
       - name: Check producer migration and accepted publisher parity
         run: python3 scripts/test-publication.py
       - name: Check exact manual and automatic publication source resolution

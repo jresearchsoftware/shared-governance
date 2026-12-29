@@ -18,6 +18,13 @@ assessments. Other consumers retain their own adoption and local policy.
 
 ## Contribution and integration
 
+For [#171](https://github.com/jresearchsoftware/shared-governance/issues/171),
+removing the legacy authoring/execution and ChatGPT Projects contract requires
+**13.0.0 MAJOR**. Native reduces mandatory operator work. Existing assignments
+retain their accepted recovery and publication obligations. The merge and the
+verified package publication remain distinct completion conditions. Earlier
+release entries below describe their original accepted contracts.
+
 [Task #149 Step 2](https://github.com/jresearchsoftware/shared-governance/issues/149)
 prepares **12.5.2 PATCH** against accepted 12.5.1. The owner selected the
 governing-revision clarification after accepting Step 1's research. The single
@@ -25,7 +32,7 @@ common Instructions paragraph scopes reliance to applicable process guarantees
 and preserves existing Task Handoff, independent review and protected authority.
 It adds no workflow gate or operator step. After independently accepted
 integration, verify exact-version publication and reconcile the complete
-[producer Instructions](../chatgpt/instructions.md) under TH-029 before Task
+[producer Instructions](https://github.com/jresearchsoftware/shared-governance/blob/538725500e9561aeb867a87bc77f89aeef88ca7f/chatgpt/instructions.md) under TH-029 before Task
 closure. Relay consumer adoption remains separately owned.
 
 [Task #148](https://github.com/jresearchsoftware/shared-governance/issues/148)
@@ -35,7 +42,7 @@ orchestration-review clients and removes duplicate producer wording. There is
 no change to protocol adoption, project authority or operator duties in the
 Task workflow. Apply the existing exact-version publication workflow after
 independently accepted integration. The full producer replacement is
-[Instructions](../chatgpt/instructions.md). Reconcile it under TH-029 before
+[Instructions](https://github.com/jresearchsoftware/shared-governance/blob/538725500e9561aeb867a87bc77f89aeef88ca7f/chatgpt/instructions.md). Reconcile it under TH-029 before
 Task closure. Relay's own dependency, overlay and live settings remain
 consumer-owned.
 

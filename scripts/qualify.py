@@ -11,6 +11,8 @@ import tomllib
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+LEGACY_SOURCE = "538725500e9561aeb867a87bc77f89aeef88ca7f"
+LEGACY_EVIDENCE = re.compile(r"docs/task-[0-9]+/")
 MARKERS = re.compile(rb"github_pat_[A-Za-z0-9_]{30,}|gh[pousr]_[A-Za-z0-9_]{20,}|"
                      rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|"
                      rb"AKIA[0-9A-Z]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}")
@@ -25,7 +27,10 @@ def check(export_ref=None):
     tracked = [Path(name) for name in subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0") if name]
     require(tracked, "no tracked candidate files; stage intended additions")
+    legacy_paths = set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", LEGACY_SOURCE], cwd=ROOT, text=True).splitlines())
     links = 0
+    historical_links = 0
     for relative in tracked:
         path = ROOT / relative
         require(path.is_file() and not path.is_symlink(), str(relative) + ": non-regular file")
@@ -45,7 +50,12 @@ def check(export_ref=None):
                 continue
             links += 1
             resolved = (path.parent / unquote(url.path)).resolve() if url.path else path
-            require(resolved.is_relative_to(ROOT) and resolved.exists(), str(relative) + ": broken local link")
+            require(resolved.is_relative_to(ROOT), f"{relative}: local link escapes checkout")
+            if not resolved.exists():
+                legacy_evidence = LEGACY_EVIDENCE.match(relative.as_posix()) and relative.as_posix() in legacy_paths
+                require(legacy_evidence and resolved.relative_to(ROOT).as_posix() in legacy_paths,
+                        f"{relative}: broken local link to {target}")
+                historical_links += 1
     workspace = tomllib.loads((ROOT / "vibe.toml").read_text(encoding="utf-8"))
     require(set(workspace) == {"workspace", "project", "requires"}, "root must remain a bounded native producer workspace")
     members = workspace["workspace"]["members"]
@@ -104,7 +114,7 @@ def check(export_ref=None):
         revision = preparation.git("rev-parse", "HEAD").decode().strip()
         receipt = preparation.verify_producer(revision)
     relay = workspace["requires"]["packages"].get("flow:org.jresearch.ai/codex-relay")
-    return {"qualification": "PASS", "tracked_files": len(tracked), "local_links": links,
+    return {"qualification": "PASS", "tracked_files": len(tracked), "local_links": links, "historical_links": historical_links,
             "secret_scan": "bounded markers PASS", "active_protocol": "PASS",
             "native_projection_source": receipt["source_revision"],
             "native_skill": "codex-relay " + relay["version"].removeprefix("=") if relay else "absent",

@@ -22,6 +22,7 @@ EXPORT_SPEC = importlib.util.spec_from_file_location(
 EXPORTER = importlib.util.module_from_spec(EXPORT_SPEC)
 EXPORT_SPEC.loader.exec_module(EXPORTER)
 COORDINATE = "org.jresearch.ai/development-governance"
+LEGACY_SOURCE = "538725500e9561aeb867a87bc77f89aeef88ca7f"
 SLOT = "vibevm/vibedeps/org.jresearch.ai.development-governance/2.2.0"
 
 
@@ -85,7 +86,10 @@ class DistributionTests(unittest.TestCase):
         for name in protocols:
             with self.subTest(protocol=name):
                 headings = re.findall(rb"^#{1,6} .+$", historical[name], re.M)
-                self.assertTrue(set(headings) <= set(re.findall(rb"^#{1,6} .+$", files[name], re.M)))
+                current_headings = set(re.findall(rb"^#{1,6} .+$", files[name], re.M))
+                for heading in set(headings) - current_headings:
+                    slug = heading.lstrip(b"# ").lower().replace(b" ", b"-")
+                    self.assertIn(b'<a id="' + slug + b'"></a>', files[name])
         # PC gained a normative rule after 3.0.0; check that accepted prefix
         # separately instead of asserting the old annotation-only transition.
         unchanged = set(protocols) - {DISTRIBUTION.HANDOFF, DISTRIBUTION.INDEPENDENT_REVIEW,
@@ -193,7 +197,8 @@ class DistributionTests(unittest.TestCase):
                         self.assertEqual(old[anchor], new[anchor])
 
     def test_effective_instructions_change_preserves_other_accepted_protocol_rules(self):
-        current = self.current_export()
+        DISTRIBUTION.ROOT = REPOSITORY
+        current, _ = DISTRIBUTION.snapshot(LEGACY_SOURCE)
         # Bind Task 74's preservation claim to its accepted release; later
         # authorized changes elsewhere do not rewrite that historical claim.
         files, _ = DISTRIBUTION.snapshot("80a088500d3944ad9b2391a56b16b949507a0070")
@@ -236,12 +241,9 @@ class DistributionTests(unittest.TestCase):
         anchors = lambda value: set(re.findall(rb'<a id="(TH-[0-9]{3})"></a>', value))
         self.assertEqual(anchors(files[DISTRIBUTION.HANDOFF]),
                          {value.encode() for value in previous["anchors"]} | {b"TH-028", b"TH-029"})
-        for heading in previous["headings"]:
-            self.assertIn(heading.encode(), files[DISTRIBUTION.HANDOFF])
         owners = [name for name, content in files.items() if b'<a id="TH-028"></a>' in content]
         self.assertEqual(owners, [DISTRIBUTION.HANDOFF])
         self.assertIn(b"#TH-028", files[DISTRIBUTION.CHANGELOG])
-        self.assertIn(b"#TH-028", files["README.md"])
         # Product commands stay in the producer binding, outside the passive flow.
         self.assertNotIn(b"gh pr ready", files[DISTRIBUTION.HANDOFF])
 
@@ -417,10 +419,17 @@ class DistributionTests(unittest.TestCase):
         self.rejected_source()
 
     def test_optional_chatgpt_assets_require_new_whole_package_version(self):
-        for name in ("project.py", "base.md", "README.md"):
-            target = self.package / "tools/chatgpt" / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(REPOSITORY / DISTRIBUTION.PACKAGE / "tools/chatgpt" / name, target)
+        initial = DISTRIBUTION.ROOT
+        try:
+            DISTRIBUTION.ROOT = REPOSITORY
+            legacy, _ = DISTRIBUTION.snapshot("bff65a38f61e7fc618ef86260a291637bf3477d1")
+        finally:
+            DISTRIBUTION.ROOT = initial
+        for name, content in legacy.items():
+            if name.startswith("tools/chatgpt/"):
+                target = self.package / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
         self.rejected_source()  # Frozen 2.2.0 cannot acquire new maintenance files.
         manifest = self.package / "vibe.toml"
         manifest.write_text(manifest.read_text().replace('version = "2.2.0"', 'version = "2.3.0"'))
@@ -516,8 +525,14 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(sum(name.startswith("vibevm/vibespecs/protocols/") for name in files), expected)
         self.assertEqual(files[DISTRIBUTION.CONTEXT_LOADING],
                          (REPOSITORY / DISTRIBUTION.PACKAGE / DISTRIBUTION.CONTEXT_LOADING).read_bytes())
-        self.assertEqual({name for name in files if name.startswith("tools/")},
-                         {"tools/chatgpt/project.py", "tools/chatgpt/base.md", "tools/chatgpt/README.md"})
+        self.assertFalse(any(name.startswith("tools/") for name in files))
+        legacy, old_receipt = DISTRIBUTION.snapshot(LEGACY_SOURCE)
+        self.assertEqual(old_receipt["version"], "12.5.5")
+        restored_tools = {name: data for name, data in legacy.items() if name.startswith("tools/")}
+        self.assertIn("tools/chatgpt/project.py", restored_tools)
+        files.pop(DISTRIBUTION.RECEIPT)
+        with self.assertRaisesRegex(ValueError, "file set differs"):
+            DISTRIBUTION.validate_payload(files | restored_tools, files["LICENSE"])
         metadata = tomllib.loads(files["vibe.toml"].decode())
         self.assertIs(metadata["package"]["frozen"], True)
         self.assertEqual(set(metadata), {"package", "boot_snippet"})
