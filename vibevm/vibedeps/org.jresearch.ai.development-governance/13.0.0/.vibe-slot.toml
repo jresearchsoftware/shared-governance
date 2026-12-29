@@ -1,10 +1,10 @@
 schema = 1
-source_hash = "sha256:c54c4d8e89bb84686136e69b072df322718e7296e6a922eaf6142836904c473d"
+source_hash = "sha256:057a7e6a055133eca2cc9b40d430ac11dc6bdf7582b28239c70ac128eced73bb"
 spec_format = "mixed"
 
 [[file]]
 path = "CHANGELOG.md"
-sha256 = "b9fa265cb91ad5eb47e23994c1a026bd5af3e75b5b56c7655e95706466b0c2b7"
+sha256 = "514ec46815bf53a17a65006d552d1ecade294f225875eb96f1ccc7e36e552f3f"
 
 [[file]]
 path = "LICENSE"
