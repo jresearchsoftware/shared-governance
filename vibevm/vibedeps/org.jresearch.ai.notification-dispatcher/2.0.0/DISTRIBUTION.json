@@ -1,0 +1,21 @@
+{
+  "disclosure": "public-source",
+  "package": "org.jresearch.ai/notification-dispatcher",
+  "payload_sha256": "c6bbf481d78fcbd863c2d6fb28f9bc148acd4604a31c23a1af5c642dfd1af68d",
+  "schema": 1,
+  "sha256": {
+    "LICENSE": "2d6597c764cef32cb7d7435fcb7d742767ee219f52094ddcb4f8c655ecfb8bd2",
+    "LICENSES.json": "9756516b7384a72b2697ee3e41ff25dc61732804d30244e77c618db88cd1e1cc",
+    "README.md": "bf2a8d13170c94f68c85135d5eac6dd8bd10cc5a440132f9ab87998c7ff36a3a",
+    "skill/LICENSE": "2d6597c764cef32cb7d7435fcb7d742767ee219f52094ddcb4f8c655ecfb8bd2",
+    "skill/SKILL.md": "4418cac6ccdfb01d401dc9a538f9b1fdef112e09a9d49b271e603ca99728ef2a",
+    "skill/agents/openai.yaml": "6692edff912527dc2affa1e15fcb8a2ea3ece7f12fa550721d4ca2b2deb7a5f5",
+    "skill/references/installation.md": "e76499d4778fd9c74f1b0d15b0b349fd4184935c0f96969d25a68b8a7b2e67e5",
+    "skill/scripts/dispatcher.js": "d6f4249adc0fd9517de8ba1bb1dd93cc927347f8b2462cf93dbcec2eeb32b8f7",
+    "skill/scripts/session.js": "da1991ac243606da3265d4079713e043f44d6fcaa7c5278c6bf978a701705e43",
+    "vibe.toml": "4c35b900635cc455e4c373b967dfbe38f42f73e3548e29cef22fc41b8decac4b"
+  },
+  "source_path": "packages/notification-dispatcher",
+  "source_revision": "88067cb7b5acec5f7a2cacf907c26e470a264e72",
+  "version": "2.0.0"
+}

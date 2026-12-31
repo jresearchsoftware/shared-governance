@@ -74,9 +74,10 @@ def main():
         git(base, "clone", "-q", "--no-hardlinks", str(ROOT), str(work))
         original_lock = tomllib.loads((work / "vibe.lock").read_text())
         original_tree = tree(work)
-        bootstrap = ".agents/skills/.codex-relay.vibe-skill-receipt.toml"
-        skill_path = work / ".agents/skills/codex-relay"
-        skill_inventory = tomllib.loads((work / bootstrap).read_text())["file"]
+        skills = ("codex-relay", "notification-dispatcher")
+        bootstraps = {name: f".agents/skills/.{name}.vibe-skill-receipt.toml" for name in skills}
+        inventories = {name: tomllib.loads((work / receipt).read_text())["file"]
+                       for name, receipt in bootstraps.items()}
         preparation.verify_producer(revision, work)
         (settings / "registry.toml").write_text('[[registry]]\nname="producer-source"\nurl="'
                                                + (work / "vibevm/vibepacks").as_uri() + '"\nauth="none"\n')
@@ -121,29 +122,31 @@ def main():
         for path in sorted(historical):
             git(work, "restore", "--source=" + revision, "--", path)
         listing = json.loads(run("native Skill listing", work, "skill", "list", "--offline").stdout)
-        require("codex-relay" in json.dumps(listing), "Relay Skill missing")
-        run("Skill projection dry run", work, "skill", "install", "--offline", "--skill", "codex-relay",
-            "--agent", "codex", "--scope", "project", "--dry-run")
-        run("Skill projection", work, "skill", "install", "--offline", "--skill", "codex-relay",
-            "--agent", "codex", "--scope", "project", "--yes")
-        require(not (work / bootstrap).exists(), "portable Skill receipt was not migrated")
         local_state = work / ".vibe/package-skills.toml"
-        state = tomllib.loads(local_state.read_text())
-        expected_inventory = [{**entry, "sha256": "sha256:" + entry["sha256"]} for entry in skill_inventory]
-        require(state["schema"] == 4 and len(state["binding"]) == 1 and
-                state["binding"][0]["provider"] == "org.jresearch.ai/codex-relay" and
-                state["binding"][0]["skill"] == "codex-relay" and
-                state["binding"][0]["target"] == [dict(agents=["codex"], path=str(skill_path),
-                                                       file=expected_inventory)],
-                "migrated Skill binding differs from the portable inventory")
-        state_before = local_state.read_bytes()
-        repeated = json.loads(run("repeat Skill projection", work, "skill", "install", "--offline",
-                                  "--skill", "codex-relay", "--agent", "codex", "--scope", "project",
-                                  "--yes").stdout)
-        require([r["status"] for r in repeated["results"]] == ["unchanged"] and
-                local_state.read_bytes() == state_before, "repeat Skill projection changed native state")
+        for name in skills:
+            require(name in json.dumps(listing), "project Skill missing: " + name)
+            path = str(work / ".agents/skills" / name)
+            install = ("skill", "install", "--offline", "--skill", name,
+                       "--agent", "codex", "--scope", "project")
+            run(name + " projection dry run", work, *install, "--dry-run")
+            projected = json.loads(run(name + " projection", work, *install, "--yes").stdout)
+            require([(r["scope"], r["path"]) for r in projected["results"]] == [("project", path)],
+                    "wrong Skill projection destination: " + name)
+            require(not (work / bootstraps[name]).exists(), "portable Skill receipt was not migrated: " + name)
+            state = tomllib.loads(local_state.read_text())
+            expected_inventory = [{**entry, "sha256": "sha256:" + entry["sha256"]}
+                                  for entry in inventories[name]]
+            bindings = [binding for binding in state["binding"] if binding["skill"] == name]
+            require(state["schema"] == 4 and len(bindings) == 1 and
+                    bindings[0]["provider"] == "org.jresearch.ai/" + name and
+                    bindings[0]["target"] == [dict(agents=["codex"], path=path, file=expected_inventory)],
+                    "migrated Skill binding differs from the portable inventory: " + name)
+            state_before = local_state.read_bytes()
+            repeated = json.loads(run("repeat " + name + " projection", work, *install, "--yes").stdout)
+            require([r["status"] for r in repeated["results"]] == ["unchanged"] and
+                    local_state.read_bytes() == state_before, "repeat Skill projection changed native state: " + name)
         # Keep only the portable receipt in the Git-delivered projection.
-        git(work, "restore", "--source=" + revision, "--", bootstrap)
+        git(work, "restore", "--source=" + revision, "--", *bootstraps.values())
         preparation.verify_producer(revision, work)
         report["generated_diff"] = git(work, "diff", "--stat")
         # No frozen payload may change.
@@ -188,7 +191,7 @@ def main():
                         if restored_tree.get(p) != original_tree.get(p)]))
         preparation.verify_producer(revision, work)
         run("retained-slot reinstall", work, "reinstall", "--offline", "--assume-yes", str(work))
-        git(work, "restore", "--source=" + revision, "--", bootstrap)
+        git(work, "restore", "--source=" + revision, "--", *bootstraps.values())
         preparation.verify_producer(revision, work)
 
         # Reproduce upstream B-206's late static-compilation failure, after materialization starts.

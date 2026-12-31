@@ -105,13 +105,9 @@ explicit assignment. For authorized tracked Native work, this project requests
 Coordinator delegation to a Developer and a fresh independent Reviewer,
 including rework, when supported and permitted. Ready alone does not complete
 an assignment. Preserve direct manual Codex work under its authorized terms.
-Keep this project's existing ChatGPT conversations in Chat. Disclose unavailable
-capability there without initiating or suggesting transfer to Work.
-
-For retained Controller/manual work and uncertain historic effects, use the
-[original recovery route](docs/manual-task-handoff.md) and its frozen authority.
 See [Relay Skill adoption](docs/relay-skill.md) for installed identity,
-maintenance and rollback. Installation grants no operational authority.
+maintenance and rollback, and [historical guidance](docs/manual-task-handoff.md)
+when continuing an existing conversation or earlier assignment.
 
 ## Accepted source and adopted topics
 

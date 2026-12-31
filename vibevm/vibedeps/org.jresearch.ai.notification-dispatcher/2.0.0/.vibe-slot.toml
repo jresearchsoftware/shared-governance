@@ -1,0 +1,47 @@
+schema = 1
+source_hash = "sha256:1a29c7eab8636daa0743ec08f26fa88792523686a048066835a6579002af0fb9"
+spec_format = "mixed"
+
+[[file]]
+path = "DISTRIBUTION.json"
+sha256 = "9f04fa12315bebcbac35b21392f6e57161fd7c3bf1443f33097b36750837cb49"
+
+[[file]]
+path = "LICENSE"
+sha256 = "2d6597c764cef32cb7d7435fcb7d742767ee219f52094ddcb4f8c655ecfb8bd2"
+
+[[file]]
+path = "LICENSES.json"
+sha256 = "9756516b7384a72b2697ee3e41ff25dc61732804d30244e77c618db88cd1e1cc"
+
+[[file]]
+path = "README.md"
+sha256 = "bf2a8d13170c94f68c85135d5eac6dd8bd10cc5a440132f9ab87998c7ff36a3a"
+
+[[file]]
+path = "skill/LICENSE"
+sha256 = "2d6597c764cef32cb7d7435fcb7d742767ee219f52094ddcb4f8c655ecfb8bd2"
+
+[[file]]
+path = "skill/SKILL.md"
+sha256 = "4418cac6ccdfb01d401dc9a538f9b1fdef112e09a9d49b271e603ca99728ef2a"
+
+[[file]]
+path = "skill/agents/openai.yaml"
+sha256 = "6692edff912527dc2affa1e15fcb8a2ea3ece7f12fa550721d4ca2b2deb7a5f5"
+
+[[file]]
+path = "skill/references/installation.md"
+sha256 = "e76499d4778fd9c74f1b0d15b0b349fd4184935c0f96969d25a68b8a7b2e67e5"
+
+[[file]]
+path = "skill/scripts/dispatcher.js"
+sha256 = "d6f4249adc0fd9517de8ba1bb1dd93cc927347f8b2462cf93dbcec2eeb32b8f7"
+
+[[file]]
+path = "skill/scripts/session.js"
+sha256 = "da1991ac243606da3265d4079713e043f44d6fcaa7c5278c6bf978a701705e43"
+
+[[file]]
+path = "vibe.toml"
+sha256 = "4c35b900635cc455e4c373b967dfbe38f42f73e3548e29cef22fc41b8decac4b"
