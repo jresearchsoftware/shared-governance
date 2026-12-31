@@ -121,6 +121,8 @@ def check(export_ref=None):
             "secret_scan": "bounded markers PASS", "active_protocol": "PASS",
             "native_projection_source": receipt["source_revision"],
             "native_skill": "codex-relay " + relay["version"].removeprefix("=") if relay else "absent",
+            "project_dispatcher": workspace["requires"]["packages"].get(
+                "org.jresearch.ai/notification-dispatcher", {}).get("version", "absent").removeprefix("="),
             "flow_export": "PASS" if export_ref else "not requested"}
 
 

@@ -13,12 +13,10 @@ of changes to these instructions.
 ## Choose the route from the Issue history
 
 Check the Issue, linked PRs, decisions and any active run before starting.
-Complete or recover an existing assignment under its original accepted rules
-and identity, including [manual handoff](manual-task-handoff.md) or
-[Relay](relay-skill.md) as applicable. Preserve original publication and
-review channels. Reconcile an uncertain run or write before doing it again.
-This includes the transition itself. An unstarted backlog item can use Native
-once authorized, respecting any existing holds and explicit conditions.
+An unstarted backlog item can use Native once authorized, respecting any
+existing holds and explicit conditions. To continue or recover an earlier
+assignment under its original accepted rules, use
+[historical guidance](manual-task-handoff.md#retained-assignments-and-recovery).
 
 Work directly in Codex for new assignments. Use ordinary Issue and PR records.
 Use the retained tooling only for an existing authorized assignment or effect.
@@ -265,6 +263,10 @@ After a pause or ambiguous write, reconcile participants, workspace, refs,
 PRs, reviews, checks and external effects before retrying. An idle parent
 can have active children. Before replacing anyone settle overlapping work,
 preserve useful changes and transfer original authority and open obligations.
+
+The [project Notification Dispatcher](notification-dispatcher.md) is available
+for explicitly authorized use. Select the full project Skill path when both
+project and personal copies exist.
 
 ## Local ownership
 

@@ -30,3 +30,6 @@ link = "dynamic"
 git = "https://github.com/jrs-vibevm/org.jresearch.ai.landscape-subagents.git"
 rev = "b3e9da5a10af2b258699e7d1667dc925d247ae8d"
 auth = "none"
+
+[requires.packages."org.jresearch.ai/notification-dispatcher"]
+version = "=2.0.0"

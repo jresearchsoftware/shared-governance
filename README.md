@@ -14,7 +14,7 @@ Workflow-aware GitHub repository governance is an additional explicitly adopted
 topic with conditional setup/protection guidance; it does not apply settings.
 Package-versioning and task-handoff require explicit project adoption and preserve
 existing locally owned policies. Use [Codex Native](docs/native.md) for new local work.
-See [manual task handoff](docs/manual-task-handoff.md) for prior assignments
+See [historical guidance](docs/manual-task-handoff.md) for prior assignments
 and [native self-adoption](docs/self-adoption.md) for accepted source binding.
 For its independent assessments this producer explicitly adopts the full accepted
 Independent Review protocol. Other consumers still select that topic separately.
@@ -49,5 +49,7 @@ Python 3.11+ and Git suffice for ordinary source/export checks. Optional VibeVM
 integration tooling is pinned in [toolchain/vibevm.json](toolchain/vibevm.json).
 Content is [MIT](LICENSE) licensed.
 
-See the [optional Codex Relay workflow projection](docs/relay-workflows.md)
-for its source, manifest, and separate activation boundary.
+See the [Codex Relay Project Root refresh](docs/relay-workflows.md) for its
+source, manifest, and transition sequence. The
+[project Notification Dispatcher](docs/notification-dispatcher.md) is an
+optional local Skill.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline integrity check for pinned Relay and producer-owned Shared adoption."""
+"""Offline integrity check for the producer's pinned Native graph and Skills."""
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +7,10 @@ import tomllib
 
 RELAY = "flow:org.jresearch.ai/codex-relay"
 SHARED = "flow:org.jresearch.ai/development-governance"
+DISPATCHER = "org.jresearch.ai/notification-dispatcher"
+DISPATCHER_PIN = ("2.0.0", "88067cb7b5acec5f7a2cacf907c26e470a264e72",
+                  "sha256:1a29c7eab8636daa0743ec08f26fa88792523686a048066835a6579002af0fb9")
+DISPATCHER_PAYLOAD_HASH = "c6bbf481d78fcbd863c2d6fb28f9bc148acd4604a31c23a1af5c642dfd1af68d"
 RELAY_VERSION = "13.0.0"
 RELAY_PIN = (RELAY_VERSION, "3d64267e2f61033111cbd57f24575fb2b971952b",
              "sha256:1091000a884d95fd3eab83a7fd2e2b818383c7f21e16db674d0bf5a3fb9051d4")
@@ -44,15 +48,27 @@ def hashes(files):
     return {name: hashlib.sha256(data).hexdigest() for name, data in sorted(files.items())}
 
 
+def projected_skill(root, name, files):
+    skill = {key.removeprefix("skill/"): data for key, data in files.items() if key.startswith("skill/")}
+    require(read_files(root / ".agents/skills" / name) == skill, "projected Skill bytes " + name)
+    receipt = tomllib.loads((root / ".agents/skills" / f".{name}.vibe-skill-receipt.toml").read_text())
+    require(receipt == dict(schema=1, skill=name,
+            file=[dict(path=k, sha256=v) for k, v in hashes(skill).items()]), "native projection receipt " + name)
+    require(not (root / ".codex/skills" / name).exists(), "competing legacy project Skill " + name)
+    return skill
+
+
 def check(root, authored, vibe_hash):
     root = Path(root)
     manifest = tomllib.loads((root / "vibe.toml").read_text(encoding="utf-8"))
     requirements = manifest["requires"]["packages"]
     shared_version = tomllib.loads(authored["vibe.toml"].decode())["package"]["version"]
-    pins = {RELAY: RELAY_PIN, SHARED: (shared_version, None, vibe_hash(authored)), **LANDSCAPE}
+    pins = {RELAY: RELAY_PIN, SHARED: (shared_version, None, vibe_hash(authored)),
+            DISPATCHER: DISPATCHER_PIN, **LANDSCAPE}
     require(set(requirements) == set(pins), "unexpected root graph")
     require(requirements[SHARED] == dict(version="=" + shared_version, link="dynamic"),
             "exact producer Shared root")
+    require(requirements[DISPATCHER] == dict(version="=" + DISPATCHER_PIN[0]), "exact Dispatcher project root")
     root_dependencies = sorted(key + "@=" + version for key, (version, _, _) in pins.items())
     lock = tomllib.loads((root / "vibe.lock").read_text(encoding="utf-8"))
     require(lock["meta"]["schema_version"] == 7 and
@@ -63,19 +79,20 @@ def check(root, authored, vibe_hash):
     for coordinate, (version, revision, content_hash) in pins.items():
         group, name = coordinate.removeprefix("flow:").split("/")
         producer_source = coordinate == SHARED
-        if not producer_source:
+        local_source = producer_source or coordinate == DISPATCHER
+        if not local_source:
             url = "https://github.com/jrs-vibevm/" + group + "." + name + ".git"
             require(requirements[coordinate] == dict(version="=" + version, link="dynamic",
                     git=url, rev=revision, auth="none"), "immutable source requirement " + name)
         selected = [e for e in entries if e.get("group") == group and e.get("name") == name]
         require(len(selected) == 1, "ambiguous lock " + name)
-        if producer_source:
+        if local_source:
             expected = dict(kind="flow", version=version, source_kind="registry", content_hash=content_hash)
             source_url = selected[0].get("source_url", "")
-            require(source_url.startswith("file://") and source_url.endswith(
-                    "/vibevm/vibepacks/org.jresearch.ai/development-governance/v" + version)
+            source = f"vibevm/vibepacks/{group}/{name}/v{version}"
+            require(source_url.startswith("file://") and source_url.endswith("/" + source)
                     and not {"source_ref", "resolved_commit"} & selected[0].keys(),
-                    "local producer source identity")
+                    "in-tree registry source identity " + name)
         else:
             expected = dict(kind="flow", version=version, source_kind="git", source_url=url,
                             source_ref=revision, resolved_commit=revision, content_hash=content_hash)
@@ -106,6 +123,14 @@ def check(root, authored, vibe_hash):
                 require(distribution["source_revision"] == RELAY_SOURCE
                         and distribution["payload_sha256"] == RELAY_DISTRIBUTION_HASH,
                         "pinned Relay distribution identity")
+            if coordinate == DISPATCHER:
+                require(files == read_files(root / source)
+                        and not selected[0].get("dependencies"),
+                        "Dispatcher slot differs from dependency-free registry export")
+                require(distribution["source_revision"] == revision
+                        and distribution["source_path"] == "packages/notification-dispatcher"
+                        and distribution["payload_sha256"] == DISPATCHER_PAYLOAD_HASH,
+                        "frozen Dispatcher export identity")
             if coordinate in LANDSCAPE:
                 package = tomllib.loads(files["vibe.toml"].decode())
                 require(set(package) == {"package", "boot_snippet"} and
@@ -120,8 +145,11 @@ def check(root, authored, vibe_hash):
     relay_manifest = tomllib.loads(relay["vibe.toml"].decode())
     require(relay_manifest["requires"]["packages"] == {SHARED.removeprefix("flow:"): SHARED_REQUIREMENT},
             "Relay's declared Shared requirement")
-    skill = {k.removeprefix("skill/"): v for k, v in relay.items() if k.startswith("skill/")}
-    require(read_files(root / ".agents/skills/codex-relay") == skill, "projected Skill bytes")
+    skill = projected_skill(root, "codex-relay", relay)
+    dispatcher = projected_skill(root, "notification-dispatcher", payloads["notification-dispatcher"])
+    for path in ("scripts/dispatcher.js", "scripts/session.js"):
+        require(hashlib.sha256(dispatcher[path]).hexdigest().upper().encode() in dispatcher["SKILL.md"],
+                "selected Dispatcher runtime digest " + path)
     provenance = json.loads(skill["PROVENANCE.json"])
     require(provenance["version"] == RELAY_VERSION and provenance["protocol_source"] == "consumer-vibe-lock"
             and provenance["delivery_form"] == "vpm" and provenance["shared_requirement"] == SHARED_REQUIREMENT,
@@ -133,10 +161,6 @@ def check(root, authored, vibe_hash):
             "Relay protocols must all resolve in the root-selected Shared slot")
     require(provenance["files"] == hashes({k: v for k, v in skill.items() if k != "PROVENANCE.json"}),
             "Skill provenance inventory")
-    receipt = tomllib.loads((root / ".agents/skills/.codex-relay.vibe-skill-receipt.toml").read_text())
-    require(receipt == dict(schema=1, skill="codex-relay",
-            file=[dict(path=k, sha256=v) for k, v in hashes(skill).items()]), "native projection receipt")
-    require(not (root / ".codex/skills/codex-relay").exists(), "competing legacy Skill")
     roles = {f".codex/agents/{name}.toml": skill[f"roles/{name}.toml"] for name in sorted(ROLES)}
     for path, data in roles.items():
         target = root / path

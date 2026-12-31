@@ -47,10 +47,12 @@ for the same published Relay delivery tree `9b06d572114a877b320aa8db0c7b8132fe12
 It observed all six role choices and actual Developer/independent Reviewer returns
 in another consumer fixture with VibeVM 1.0.12. This project qualifies package
 resolution and role projection with VibeVM 1.0.15. The earlier discovery proves
-those role bytes in a supported environment. It does not demonstrate discovery
-in this project's saved accepted root or Windows, and child runtime model/effort
-was unavailable. After integration verify the trusted root's revision and use
-a fresh session there according to the local binding.
+those role bytes in a supported environment. Child runtime model/effort was
+unavailable. [Task #174](https://github.com/jresearchsoftware/shared-governance/issues/174)
+requires fresh discovery of all six roles on this project's exact candidate,
+with an actual Developer assignment and independent Reviewer return. After
+integration verify the trusted root's revision and use a fresh session there
+according to the local binding.
 
 ## Retained work and rollback
 
