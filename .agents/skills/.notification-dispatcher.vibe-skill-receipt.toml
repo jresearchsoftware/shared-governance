@@ -7,7 +7,7 @@ sha256 = "2d6597c764cef32cb7d7435fcb7d742767ee219f52094ddcb4f8c655ecfb8bd2"
 
 [[file]]
 path = "SKILL.md"
-sha256 = "4418cac6ccdfb01d401dc9a538f9b1fdef112e09a9d49b271e603ca99728ef2a"
+sha256 = "f6b8df615f7cccb80711dfaee9dcc97d0c14075d1e251685f0d2bcba8c942118"
 
 [[file]]
 path = "agents/openai.yaml"
@@ -15,7 +15,7 @@ sha256 = "6692edff912527dc2affa1e15fcb8a2ea3ece7f12fa550721d4ca2b2deb7a5f5"
 
 [[file]]
 path = "references/installation.md"
-sha256 = "e76499d4778fd9c74f1b0d15b0b349fd4184935c0f96969d25a68b8a7b2e67e5"
+sha256 = "c8df7ef07c92f13814b47d74746b776532a06f09c8a7c07476b3d57e85847ec4"
 
 [[file]]
 path = "scripts/dispatcher.js"

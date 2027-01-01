@@ -1,0 +1,16 @@
+[package]
+group = "org.jresearch.ai"
+name = "notification-dispatcher"
+version = "2.0.1"
+kind = "flow"
+frozen = true
+publish = false
+license = "MIT"
+epoch = 1
+description = "Independent opt-in Windows Codex notification dispatcher Skill"
+
+[[skill]]
+name = "notification-dispatcher"
+path = "skill"
+agents = ["codex"]
+include = ["SKILL.md", "LICENSE", "agents/openai.yaml", "references/**", "scripts/dispatcher.js", "scripts/session.js"]
