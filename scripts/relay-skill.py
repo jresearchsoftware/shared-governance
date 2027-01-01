@@ -8,9 +8,9 @@ import tomllib
 RELAY = "flow:org.jresearch.ai/codex-relay"
 SHARED = "flow:org.jresearch.ai/development-governance"
 DISPATCHER = "org.jresearch.ai/notification-dispatcher"
-DISPATCHER_PIN = ("2.0.0", "88067cb7b5acec5f7a2cacf907c26e470a264e72",
-                  "sha256:1a29c7eab8636daa0743ec08f26fa88792523686a048066835a6579002af0fb9")
-DISPATCHER_PAYLOAD_HASH = "c6bbf481d78fcbd863c2d6fb28f9bc148acd4604a31c23a1af5c642dfd1af68d"
+DISPATCHER_PIN = ("2.0.1", "88c4eeb5ec682fea7c91e1e5841c659a364ecf6b",
+                  "sha256:3fce2853353c3bf872ff21208cbb570d75effd8e51fdf186fb4483dcc52dc13e")
+DISPATCHER_PAYLOAD_HASH = "be017b4e6c22cbf9fbd4545cf7165bbfe906438260b41a0c0e87290db736111a"
 RELAY_VERSION = "13.0.0"
 RELAY_PIN = (RELAY_VERSION, "3d64267e2f61033111cbd57f24575fb2b971952b",
              "sha256:1091000a884d95fd3eab83a7fd2e2b818383c7f21e16db674d0bf5a3fb9051d4")
